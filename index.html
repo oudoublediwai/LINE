@@ -1,0 +1,3617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LINE AU Fake Maker</title>
+  <style>
+    /* =====================================================================
+       1. BASE RESET & MOBILE PHONE FRAME LAYOUT (NO TOP STATUS BAR)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.32;
+      background: #141316;
+      color: #1c191a;
+      user-select: none;
+    }
+
+    input, textarea, select, button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    .app-outer {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #272228 0%, #111013 75%);
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 430px;
+      max-height: 920px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff6f8;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 480px) {
+      .phone-frame {
+        height: min(94vh, 880px);
+        border-radius: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    /* =====================================================================
+       2. THREE SWITCHABLE LINE THEMES (CONY SOFT PINK / DARK / CLASSIC)
+       ===================================================================== */
+    .phone-frame[data-theme="cony"] {
+      --bg-app: #fff6f8;
+      --bg-surface: #fff9fb;
+      --bg-elevated: #ffeef3;
+      --bg-header: #fff6f8;
+      --bg-input-bar: #ffdbe6;
+      --bg-input-field: #ffffff;
+      --bg-bubble-left: #ffe4ec;
+      --bg-bubble-right: #ffffff;
+      --border-bubble-left: #f5c6d5;
+      --border-bubble-right: #f0c2d1;
+      --border-subtle: rgba(168, 110, 132, 0.16);
+      --text-primary: #221c1e;
+      --text-secondary: #8c6c77;
+      --text-muted: #ab8d97;
+      --accent: #ff4d8d;
+      --accent-soft: rgba(255, 77, 141, 0.14);
+      --pill-bg: #f6dbe3;
+      --pill-text: #8b5b6b;
+      --unsent-bg: rgba(226, 185, 199, 0.92);
+      --unsent-text: #ffffff;
+      --unread-bg: #f2ccd9;
+      --unread-text: #854d62;
+      --unread-line: #dfadbf;
+      --kb-bg: #f3c8d6;
+      --kb-key: #ffffff;
+      --kb-key-shadow: #c997a8;
+      --kb-func: #e2b0c1;
+      --kb-func-shadow: #b98496;
+      --chat-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23e8bac9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.62'%3E%3Cellipse cx='34' cy='26' rx='4.2' ry='11'/%3E%3Cellipse cx='44' cy='26' rx='4.2' ry='11'/%3E%3Ccircle cx='39' cy='41' r='10.5' fill='%23fff6f8'/%3E%3Ccircle cx='35.5' cy='40' r='1.1' fill='%23e8bac9'/%3E%3Ccircle cx='42.5' cy='40' r='1.1' fill='%23e8bac9'/%3E%3Cpath d='M37.5 43.5q1.5 1.8 3 0'/%3E%3Cpath d='M126 30c-4-4.5-11-3.5-11 2.5 0 4.8 11 11.5 11 11.5s11-6.7 11-11.5c0-6-7-7-11-2.5z'/%3E%3Ccircle cx='84' cy='86' r='4.5'/%3E%3Ccircle cx='84' cy='77.5' r='3'/%3E%3Ccircle cx='84' cy='94.5' r='3'/%3E%3Ccircle cx='75.5' cy='86' r='3'/%3E%3Ccircle cx='92.5' cy='86' r='3'/%3E%3Cpath d='M28 128h18l-2 11H30z'/%3E%3Cpath d='M46 130h4a3 3 0 0 1 0 6h-4'/%3E%3Cellipse cx='126' cy='116' rx='4' ry='10'/%3E%3Cellipse cx='135' cy='116' rx='4' ry='10'/%3E%3Ccircle cx='130.5' cy='130' r='10' fill='%23fff6f8'/%3E%3Ccircle cx='127.5' cy='129' r='1' fill='%23e8bac9'/%3E%3Ccircle cx='133.5' cy='129' r='1' fill='%23e8bac9'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .phone-frame[data-theme="dark"] {
+      --bg-app: #121214;
+      --bg-surface: #18181c;
+      --bg-elevated: #232329;
+      --bg-header: #161619;
+      --bg-input-bar: #1b1b20;
+      --bg-input-field: #27272e;
+      --bg-bubble-left: #26262d;
+      --bg-bubble-right: #353540;
+      --border-bubble-left: #35353f;
+      --border-bubble-right: #494957;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f2f2f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #767680;
+      --accent: #ff5c98;
+      --accent-soft: rgba(255, 92, 152, 0.18);
+      --pill-bg: #292930;
+      --pill-text: #d4d4dc;
+      --unsent-bg: rgba(66, 66, 76, 0.92);
+      --unsent-text: #e4e4eb;
+      --unread-bg: #362530;
+      --unread-text: #ff9ec2;
+      --unread-line: rgba(255, 130, 177, 0.35);
+      --kb-bg: #1e1e24;
+      --kb-key: #32323b;
+      --kb-key-shadow: #121216;
+      --kb-func: #26262e;
+      --kb-func-shadow: #121216;
+      --chat-pattern: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    .phone-frame[data-theme="classic"] {
+      --bg-app: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f3f6f4;
+      --bg-header: #ffffff;
+      --bg-input-bar: #f5f7f6;
+      --bg-input-field: #ffffff;
+      --bg-bubble-left: #f1f3f5;
+      --bg-bubble-right: #b8e994;
+      --border-bubble-left: #e2e6ea;
+      --border-bubble-right: #9ad86c;
+      --border-subtle: rgba(24, 32, 28, 0.1);
+      --text-primary: #181c1a;
+      --text-secondary: #68736d;
+      --text-muted: #8f9b95;
+      --accent: #06c755;
+      --accent-soft: rgba(6, 199, 85, 0.14);
+      --pill-bg: #ebf0ed;
+      --pill-text: #45544b;
+      --unsent-bg: rgba(155, 165, 160, 0.9);
+      --unsent-text: #ffffff;
+      --unread-bg: #e2f5ea;
+      --unread-text: #1c7c45;
+      --unread-line: #9adcb5;
+      --kb-bg: #d8dde2;
+      --kb-key: #ffffff;
+      --kb-key-shadow: #9da4ad;
+      --kb-func: #b8c0c9;
+      --kb-func-shadow: #889099;
+      --chat-pattern: radial-gradient(rgba(24, 28, 26, 0.045) 1px, transparent 1px);
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      width: 100%;
+      background: var(--bg-app);
+      color: var(--text-primary);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* =====================================================================
+       3. CHATS LIST & BOTTOM NAVIGATION
+       ===================================================================== */
+    .chats-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 10px 18px;
+      background: var(--bg-header);
+      flex-shrink: 0;
+    }
+
+    .chats-title-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 4px 6px 4px 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .header-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 4px;
+      border-radius: 999px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      background: var(--accent-soft);
+    }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 14px 16px 14px;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 6px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .chat-row:active {
+      background: var(--accent-soft);
+    }
+
+    .chat-row-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .avatar-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      object-fit: cover;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .chat-row-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .chat-row-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-row-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      flex-shrink: 0;
+    }
+
+    .chat-row-preview {
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .chat-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 5px;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-row-time {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .unread-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .bottom-nav-wrap {
+      padding: 6px 16px 14px 16px;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       4. ROOMCHAT HEADER, MESSAGES CANVAS & UNREAD DIVIDER
+       ===================================================================== */
+    .room-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .room-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .room-title-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      border-radius: 10px;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .room-title-text {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .room-subtitle-text {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .room-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .messages-canvas {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 12px 14px 12px;
+      background-color: var(--bg-app);
+      background-image: var(--chat-pattern);
+      background-size: 170px 170px;
+      min-height: 0;
+    }
+
+    .phone-frame[data-theme="dark"] .messages-canvas,
+    .phone-frame[data-theme="classic"] .messages-canvas {
+      background-size: 18px 18px;
+    }
+
+    .date-divider-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0;
+    }
+
+    .date-pill {
+      padding: 2px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      cursor: pointer;
+    }
+
+    .unread-divider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+      padding: 2px 0;
+      border-radius: 12px;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .unread-divider-wrap.highlight {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .unread-divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--unread-line);
+    }
+
+    .unread-divider-btn {
+      padding: 2px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--unread-line);
+      background: var(--unread-bg);
+      color: var(--unread-text);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .unsent-notice-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    .unsent-pill {
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 500;
+      background: var(--unsent-bg);
+      color: var(--unsent-text);
+    }
+
+    .msg-row {
+      display: flex;
+      margin: 6px 0 11px 0;
+      cursor: pointer;
+    }
+
+    .msg-row.incoming {
+      justify-content: flex-start;
+      align-items: flex-end;
+      gap: 7px;
+    }
+
+    .msg-row.outgoing {
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .msg-avatar {
+      width: 27px;
+      height: 27px;
+      border-radius: 999px;
+      object-fit: cover;
+      flex-shrink: 0;
+      margin-bottom: 1px;
+    }
+
+    .msg-cluster {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 82%;
+      min-width: 0;
+    }
+
+    .msg-column {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .msg-column.left {
+      align-items: flex-start;
+    }
+
+    .msg-column.right {
+      align-items: flex-end;
+    }
+
+    .group-sender-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin: 0 0 2px 4px;
+    }
+
+    .bubble {
+      position: relative;
+      padding: 7px 11px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.32;
+      word-break: break-word;
+      white-space: pre-wrap;
+      max-width: 100%;
+    }
+
+    .bubble.left {
+      background: var(--bg-bubble-left);
+      border: 1px solid var(--border-bubble-left);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.right {
+      background: var(--bg-bubble-right);
+      border: 1px solid var(--border-bubble-right);
+      border-bottom-right-radius: 4px;
+    }
+
+    .phone-frame[data-theme="cony"] .bubble.left::after {
+      content: "♥";
+      position: absolute;
+      right: 4px;
+      bottom: -8px;
+      font-size: 8.5px;
+      color: #f29bb8;
+      line-height: 1;
+    }
+
+    .phone-frame[data-theme="cony"] .bubble.right::after {
+      content: "♥";
+      position: absolute;
+      left: 4px;
+      bottom: -8px;
+      font-size: 8.5px;
+      color: #f29bb8;
+      line-height: 1;
+    }
+
+    .reply-quote-box {
+      margin-bottom: 5px;
+      padding: 6px 9px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 225px;
+    }
+
+    .reply-quote-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .reply-quote-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reply-quote-body {
+      margin-top: 3px;
+      padding-top: 3px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      line-height: 1.28;
+    }
+
+    .msg-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 10px;
+      line-height: 1.15;
+      color: var(--text-muted);
+      padding-bottom: 2px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .msg-meta.right {
+      align-items: flex-end;
+      text-align: right;
+      margin-right: 2px;
+    }
+
+    .msg-meta.left {
+      align-items: flex-start;
+      text-align: left;
+      margin-left: 2px;
+    }
+
+    .msg-row.incoming {
+      justify-content: flex-start;
+      align-items: flex-end;
+      gap: 7px;
+    }
+
+    .msg-row.outgoing {
+      justify-content: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-avatar {
+      width: 27px;
+      height: 27px;
+      border-radius: 999px;
+      object-fit: cover;
+      flex-shrink: 0;
+      margin-bottom: 1px;
+    }
+
+    .msg-cluster {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      max-width: 78%;
+    }
+
+    .msg-column {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .msg-column.left {
+      align-items: flex-start;
+    }
+
+    .msg-column.right {
+      align-items: flex-end;
+    }
+
+    .group-sender-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin: 0 0 2px 4px;
+    }
+
+    .bubble {
+      position: relative;
+      padding: 7px 11px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.32;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .bubble.left {
+      background: var(--bg-bubble-left);
+      border: 1px solid var(--border-bubble-left);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.right {
+      background: var(--bg-bubble-right);
+      border: 1px solid var(--border-bubble-right);
+      border-bottom-right-radius: 4px;
+    }
+
+    .phone-frame[data-theme="cony"] .bubble.left::after {
+      content: "♥";
+      position: absolute;
+      right: 4px;
+      bottom: -8px;
+      font-size: 8.5px;
+      color: #f29bb8;
+      line-height: 1;
+    }
+
+    .phone-frame[data-theme="cony"] .bubble.right::after {
+      content: "♥";
+      position: absolute;
+      left: 4px;
+      bottom: -8px;
+      font-size: 8.5px;
+      color: #f29bb8;
+      line-height: 1;
+    }
+
+    .reply-quote-box {
+      margin-bottom: 4px;
+      padding: 6px 9px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 230px;
+    }
+
+    .reply-quote-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .reply-quote-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reply-quote-body {
+      margin-top: 3px;
+      padding-top: 3px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      line-height: 1.28;
+    }
+
+    .msg-meta {
+      display: flex;
+      flex-direction: column;
+      font-size: 10px;
+      line-height: 1.15;
+      color: var(--text-muted);
+      padding-bottom: 1px;
+      flex-shrink: 0;
+    }
+
+    .msg-meta.right {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .msg-meta.left {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .star-tag {
+      color: #eab308;
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .sticker-box {
+      width: 96px;
+      height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .sticker-box img {
+      max-width: 86px;
+      max-height: 86px;
+      object-fit: contain;
+    }
+
+    .photo-msg-img {
+      max-width: 185px;
+      max-height: 215px;
+      border-radius: 14px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .location-card {
+      width: 190px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .location-map {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 55%, #95d5b2 100%);
+      position: relative;
+      color: #1b4332;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .location-info {
+      padding: 6px 9px;
+    }
+
+    .location-title {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .location-addr {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 16px;
+      min-width: 124px;
+    }
+
+    .vn-play-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .vn-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 14px;
+      flex: 1;
+    }
+
+    .vn-bar {
+      width: 2.5px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--text-secondary);
+      opacity: 0.55;
+    }
+
+    .vn-pill.playing .vn-bar {
+      background: var(--accent);
+      opacity: 1;
+      animation: vnPulse 0.7s ease-in-out infinite;
+    }
+
+    @keyframes vnPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* =====================================================================
+       5. REPLY BAR, PURE APK INPUT BAR & HALF-HEIGHT IOS KEYBOARD
+       ===================================================================== */
+    .reply-composer-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    .reply-composer-banner.active {
+      display: flex;
+    }
+
+    .input-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      background: var(--bg-input-bar);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .input-field-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--bg-input-field);
+      border-radius: 999px;
+      padding: 4px 10px 4px 12px;
+      border: 1px solid var(--border-subtle);
+      min-width: 0;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+      line-height: 1.3;
+      padding: 3px 2px;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+
+    .chat-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .send-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .send-btn.holding {
+      transform: scale(1.12);
+      filter: brightness(1.08);
+    }
+
+    /* Half-height / compact iOS QWERTY keyboard */
+    .ios-keyboard {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 7px 6px 10px 6px;
+      background: var(--kb-bg);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      max-height: 205px;
+    }
+
+    .ios-keyboard.active {
+      display: flex;
+    }
+
+    .kb-suggest-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 1px 4px 3px 4px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .kb-key {
+      flex: 1;
+      max-width: 36px;
+      height: 29px;
+      border-radius: 5px;
+      border: none;
+      background: var(--kb-key);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 1px 0 var(--kb-key-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .kb-key:active {
+      transform: translateY(1px);
+    }
+
+    .kb-key.func {
+      max-width: 44px;
+      background: var(--kb-func);
+      box-shadow: 0 1px 0 var(--kb-func-shadow);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .kb-key.space {
+      max-width: none;
+      flex: 4;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .kb-key.return-key {
+      max-width: 64px;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Cropped Screenshot framing mode */
+    .phone-frame.cropped-mode .room-header,
+    .phone-frame.cropped-mode .ios-keyboard {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       6. FAKE CALL SCREEN, UNSENT TOAST & MODALS
+       ===================================================================== */
+    .call-screen {
+      background: linear-gradient(175deg, #271b24 0%, #141116 65%, #0c0a0e 100%);
+      color: #ffffff;
+      justify-content: space-between;
+      padding: 36px 24px 36px 24px;
+      text-align: center;
+    }
+
+    .call-avatar {
+      width: 94px;
+      height: 94px;
+      border-radius: 999px;
+      object-fit: cover;
+      margin: 0 auto 14px auto;
+      border: 3px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .call-timer-btn {
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .call-action-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      border: none;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .unsent-toast {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 28, 32, 0.88);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      z-index: 40;
+      display: none;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .unsent-toast.visible {
+      display: block;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 370px;
+      max-height: 84vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 16px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: none;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input-field);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-outer">
+    <div id="phone-frame" class="phone-frame" data-theme="cony">
+      <!-- Unsent banner toast inside phone frame -->
+      <div id="unsent-toast" class="unsent-toast">You unsent a message.</div>
+
+      <!-- =================================================================
+           SCREEN 1: CHATS / HOME / NEWS / CALLS LIST SCREEN
+           ================================================================= -->
+      <section id="screen-chats" class="screen active">
+        <header class="chats-header">
+          <button id="btn-chats-theme-dropdown" type="button" class="chats-title-btn" title="Switch Theme & Options">
+            <span id="main-screen-heading">Chats</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 10l5 5 5-5H7z" />
+            </svg>
+          </button>
+
+          <div class="header-pill-group">
+            <button id="btn-new-group-top" type="button" class="icon-btn" title="Create Group Chat">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </button>
+            <button id="btn-open-theme-picker" type="button" class="icon-btn" title="Theme & Backup">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </button>
+            <button id="btn-new-chat-top" type="button" class="icon-btn" title="New 1-on-1 Chat">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <line x1="12" y1="8" x2="12" y2="14" />
+                <line x1="9" y1="11" x2="15" y2="11" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="chats-scroll-area" class="scroll-area"></div>
+
+        <div class="bottom-nav-wrap">
+          <nav class="bottom-nav" aria-label="Primary Navigation">
+            <button type="button" data-tab="home" class="nav-tab">
+              <span id="nav-icon-home"></span>
+              <span>Home</span>
+            </button>
+            <button type="button" data-tab="chats" class="nav-tab active">
+              <span id="nav-icon-chats"></span>
+              <span>Chats</span>
+            </button>
+            <button type="button" data-tab="news" class="nav-tab">
+              <span id="nav-icon-news"></span>
+              <span>News</span>
+            </button>
+            <button type="button" data-tab="calls" class="nav-tab">
+              <span id="nav-icon-calls"></span>
+              <span>Calls</span>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 2: ROOMCHAT SCREEN
+           ================================================================= -->
+      <section id="screen-room" class="screen">
+        <header class="room-header">
+          <div class="room-header-left">
+            <button id="btn-back-to-chats" type="button" class="icon-btn" title="Back to Chats">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button id="btn-room-title" type="button" class="room-title-btn" title="Tap to Edit Chat / Group">
+              <span id="room-header-title" class="room-title-text">naireu</span>
+            </button>
+          </div>
+
+          <div class="room-header-actions">
+            <button id="btn-room-starred" type="button" class="icon-btn" title="Starred Messages & Search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </button>
+            <button id="btn-room-call" type="button" class="icon-btn" title="Fake Call">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </button>
+            <button id="btn-room-crop" type="button" class="icon-btn" title="Calendar & Crop Mode">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="17" rx="3.5" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <text x="12" y="17.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="currentColor" stroke="none">31</text>
+              </svg>
+            </button>
+            <button id="btn-room-menu" type="button" class="icon-btn" title="Room Options & Themes">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="messages-canvas" class="messages-canvas"></div>
+
+        <!-- Reply preview bar above composer -->
+        <div id="reply-composer-banner" class="reply-composer-banner">
+          <div style="min-width:0;flex:1;">
+            <div id="reply-banner-author" style="font-weight:700;font-size:11px;"></div>
+            <div id="reply-banner-text" style="font-size:11px;opacity:0.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+          </div>
+          <button id="btn-cancel-reply" type="button" class="icon-btn" title="Cancel Reply">✕</button>
+        </div>
+
+        <!-- Pure APK input bar (Tap send = right/me, Press & Hold send = left/partner or group member) -->
+        <div class="input-bar">
+          <button id="btn-chevron-kb" type="button" class="icon-btn" title="Tap: Half-height iOS Keyboard | Hold: Cropped Screenshot Mode">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <button id="btn-attach-more" type="button" class="icon-btn" title="Add Date Divider / Location / Unsent">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+
+          <button id="btn-send-photo" type="button" class="icon-btn" title="Send Photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+          </button>
+          <input id="photo-file-input" type="file" accept="image/*" style="display:none;" />
+
+          <button id="btn-open-stickers" type="button" class="icon-btn" title="Stickers">
+            <img id="sticker-toolbar-icon" src="" alt="Stickers" style="width:20px;height:20px;object-fit:contain;" />
+          </button>
+
+          <div class="input-field-wrap">
+            <input id="chat-message-input" type="text" class="chat-input" placeholder="Enter a message" autocomplete="off" />
+            <button id="btn-vn-composer" type="button" class="icon-btn" title="Send Voice Note (Custom Seconds)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="btn-send-message" type="button" class="send-btn" title="Tap: Send (Right) | Hold: Send Incoming (Left)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Compact / Half-height iOS QWERTY keyboard -->
+        <div id="ios-keyboard" class="ios-keyboard">
+          <div class="kb-suggest-strip">
+            <span>i</span>
+            <span>the</span>
+            <span>i’m</span>
+          </div>
+          <div id="kb-rows-container"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 3: FAKE CALL SCREEN
+           ================================================================= -->
+      <section id="screen-call" class="screen call-screen">
+        <div>
+          <div id="call-mode-label" style="font-size:12px;opacity:0.75;margin-bottom:14px;">Incoming LINE Call</div>
+          <img id="call-peer-avatar" src="" alt="Caller" class="call-avatar" />
+          <div id="call-peer-name" style="font-size:21px;font-weight:700;">naireu</div>
+          <button id="btn-call-timer-edit" type="button" class="call-timer-btn" title="Tap to Set Call Duration">00:00</button>
+          <div style="font-size:10.5px;opacity:0.65;margin-top:6px;">Tap timer to set minutes/seconds</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+            <button id="btn-call-toggle-state" type="button" class="btn-secondary">Answer / Ring</button>
+            <button id="btn-call-log-bubble" type="button" class="btn-secondary">Insert Call Bubble</button>
+            <button id="btn-call-missed-bubble" type="button" class="btn-secondary">Insert Missed Call</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:34px;">
+            <button id="btn-call-hangup" type="button" class="call-action-circle" style="background:#ef4444;">
+              <span>End</span>
+            </button>
+            <button id="btn-call-accept" type="button" class="call-action-circle" style="background:#22c55e;">
+              <span>Call</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Shared Modal Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. INLINE SVG DATA URIs (ZERO EXTERNAL IMAGES OR CDN LINKS)
+         =================================================================== */
+      function svgDataUri(svg) {
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg.trim());
+      }
+
+      const CONY_AVATAR = svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" rx="60" fill="#f9d8e3"/>
+          <ellipse cx="46" cy="29" rx="9" ry="23" fill="#ffffff" stroke="#2d2327" stroke-width="3"/>
+          <ellipse cx="46" cy="29" rx="4.5" ry="14" fill="#f7a8c4"/>
+          <ellipse cx="74" cy="29" rx="9" ry="23" fill="#ffffff" stroke="#2d2327" stroke-width="3"/>
+          <ellipse cx="74" cy="29" rx="4.5" ry="14" fill="#f7a8c4"/>
+          <circle cx="60" cy="67" r="28" fill="#ffffff" stroke="#2d2327" stroke-width="3"/>
+          <circle cx="50" cy="64" r="2.8" fill="#2d2327"/>
+          <circle cx="70" cy="64" r="2.8" fill="#2d2327"/>
+          <ellipse cx="45" cy="70" rx="4.2" ry="2.5" fill="#f7a8c4" opacity="0.7"/>
+          <ellipse cx="75" cy="70" rx="4.2" ry="2.5" fill="#f7a8c4" opacity="0.7"/>
+          <path d="M56 71q4 4.5 8 0" fill="none" stroke="#2d2327" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      `);
+
+      const GROUP_AVATAR = svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" rx="60" fill="#fce7f3"/>
+          <circle cx="44" cy="54" r="15" fill="#f472b6" opacity="0.85"/>
+          <path d="M22 92c2-13 11-20 22-20s20 7 22 20" fill="#f472b6" opacity="0.85"/>
+          <circle cx="76" cy="54" r="15" fill="#fb7185" opacity="0.85"/>
+          <path d="M54 92c2-13 11-20 22-20s20 7 22 20" fill="#fb7185" opacity="0.85"/>
+        </svg>
+      `);
+
+      const BROWN_STICKER = svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+          <circle cx="38" cy="40" r="16" fill="#9c6137"/>
+          <circle cx="102" cy="40" r="16" fill="#9c6137"/>
+          <circle cx="70" cy="74" r="42" fill="#b47444"/>
+          <path d="M47 67q7-5 14 0" fill="none" stroke="#2c1d12" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M79 67q7-5 14 0" fill="none" stroke="#2c1d12" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="70" cy="76" rx="8" ry="5.5" fill="#5b371d"/>
+          <path d="M58 88q12 8 24 0" fill="none" stroke="#2c1d12" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      `);
+
+      const CONY_WAVE_STICKER = svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+          <ellipse cx="56" cy="28" rx="8" ry="21" fill="#ffffff" stroke="#2d2327" stroke-width="3"/>
+          <ellipse cx="82" cy="28" rx="8" ry="21" fill="#ffffff" stroke="#2d2327" stroke-width="3"/>
+          <circle cx="69" cy="64" r="25" fill="#ffffff" stroke="#2d2327" stroke-width="3"/>
+          <circle cx="61" cy="62" r="2.5" fill="#2d2327"/>
+          <circle cx="77" cy="62" r="2.5" fill="#2d2327"/>
+          <path d="M65 69q4 4 8 0" fill="none" stroke="#2d2327" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M53 89h32l4 27H49z" fill="#ffffff" stroke="#2d2327" stroke-width="3"/>
+          <path d="M85 95l18-13" fill="none" stroke="#2d2327" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      `);
+
+      const HEART_STICKER = svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+          <path d="M70 116 C70 116 20 84 20 48 C20 28 36 16 52 16 C61 16 67 21 70 28 C73 21 79 16 88 16 C104 16 120 28 120 48 C120 84 70 116 70 116 Z" fill="#ff4d8d"/>
+          <circle cx="52" cy="46" r="6" fill="#ffffff" opacity="0.35"/>
+        </svg>
+      `);
+
+      const BUILTIN_STICKERS = [
+        { id: "st-brown", label: "Brown", src: BROWN_STICKER },
+        { id: "st-cony", label: "Cony Hi", src: CONY_WAVE_STICKER },
+        { id: "st-heart", label: "Love", src: HEART_STICKER }
+      ];
+
+      /* ===================================================================
+         2. DEFAULT STATE & RESILIENT PERMANENT STORAGE (INDEXEDDB + FALLBACK)
+         =================================================================== */
+      const STORAGE_KEY = "line_au_fake_maker_permanent_v1";
+      const DB_NAME = "LineAuFakeMakerDB";
+      const DB_STORE = "app_state";
+      const WINDOW_NAME_PREFIX = "LINE_AU_PERMANENT::";
+
+      let memoryFallbackState = null;
+
+      function createDefaultState() {
+        return {
+          theme: "cony", // 'cony' | 'dark' | 'classic'
+          activeTab: "chats", // 'home' | 'chats' | 'news' | 'calls'
+          activeScreen: "chats", // 'chats' | 'room' | 'call'
+          activeChatId: "chat-naireu",
+          activeGroupMemberId: "m-sora",
+          replyingToMsgId: null,
+          keyboardOpen: false,
+          croppedScreenshot: false,
+          shiftActive: false,
+          callActive: false,
+          callSeconds: 0,
+          customStickers: [],
+          chats: [
+            {
+              id: "chat-naireu",
+              isGroup: false,
+              name: "naireu",
+              pfp: CONY_AVATAR,
+              preview: "baru buka line lg",
+              lastTime: "03.16",
+              unreadMarkerMsgId: "msg-14",
+              unreadBannerLabel: "Unread messages below",
+              members: [],
+              messages: [
+                { id: "msg-1", type: "text", sender: "partner", text: "ooiya sekarang kamu ke kl ya", time: "04.42", status: "Read", starred: false },
+                { id: "msg-2", type: "text", sender: "partner", text: "🙂", time: "04.42", status: "Read", starred: false },
+                { id: "msg-3", type: "text", sender: "partner", text: "aku mau ngajak nanti sore tadi nya HAHAHA", time: "04.42", status: "Read", starred: true },
+                { id: "msg-4", type: "text", sender: "me", text: "kamu mah", time: "04.44", status: "Read", starred: false },
+                { id: "msg-5", type: "text", sender: "me", text: "🤗", time: "04.44", status: "Read", starred: false },
+                { id: "msg-6", type: "text", sender: "partner", text: "lupaa", time: "04.44", status: "Read", starred: false },
+                { id: "msg-7", type: "text", sender: "partner", text: "aku kemarin udah bilang ke mamah da kamu gajadi ikut besokk", time: "04.44", status: "Read", starred: false },
+                { id: "msg-8", type: "text", sender: "partner", text: "kamu flight kapaan", time: "19.32", status: "Read", starred: false },
+                { id: "msg-9", type: "text", sender: "partner", text: "safe flight bondoll", time: "23.08", status: "Read", starred: true },
+                { id: "msg-10", type: "sticker", sender: "partner", src: BROWN_STICKER, label: "Brown", time: "23.16", status: "Read", starred: false },
+                { id: "msg-11", type: "text", sender: "partner", text: "kabarin kalo bisa", time: "23.36", status: "Read", starred: false },
+                { id: "msg-12", type: "text", sender: "partner", text: "niteee", time: "23.36", status: "Read", starred: false },
+                { id: "msg-13", type: "date", label: "Today" },
+                { id: "msg-14", type: "text", sender: "me", text: "baru buka line lg", time: "03.16", status: "Read", starred: false }
+              ]
+            },
+            {
+              id: "chat-au-squad",
+              isGroup: true,
+              name: "AU Squad",
+              pfp: GROUP_AVATAR,
+              preview: "Sora: besok kumpul jam 3 ya",
+              lastTime: "08.15",
+              unreadMarkerMsgId: null,
+              unreadBannerLabel: "Unread messages below",
+              members: [
+                { id: "m-sora", name: "Sora", pfp: CONY_AVATAR },
+                { id: "m-ren", name: "Ren", pfp: GROUP_AVATAR }
+              ],
+              messages: [
+                { id: "g-1", type: "text", sender: "member", memberId: "m-sora", text: "halo semua, udah pada siap?", time: "08.10", status: "Read", starred: false },
+                { id: "g-2", type: "text", sender: "member", memberId: "m-ren", text: "aman dong", time: "08.12", status: "Read", starred: false },
+                { id: "g-3", type: "text", sender: "member", memberId: "m-sora", text: "besok kumpul jam 3 ya", time: "08.15", status: "Read", starred: true }
+              ]
+            }
+          ]
+        };
+      }
+
+      function normalizeState(raw) {
+        const def = createDefaultState();
+        if (!raw || typeof raw !== "object") return def;
+
+        const validThemes = ["cony", "dark", "classic"];
+        const theme = validThemes.includes(raw.theme) ? raw.theme : def.theme;
+        const activeTab = ["home", "chats", "news", "calls"].includes(raw.activeTab) ? raw.activeTab : "chats";
+        const activeScreen = ["chats", "room", "call"].includes(raw.activeScreen) ? raw.activeScreen : "chats";
+
+        const rawChats = Array.isArray(raw.chats) && raw.chats.length ? raw.chats : def.chats;
+        const chats = rawChats.map((c, idx) => {
+          const item = c && typeof c === "object" ? c : {};
+          const msgs = Array.isArray(item.messages) ? item.messages : [];
+          const msgIds = new Set(msgs.map((m) => m && m.id).filter(Boolean));
+          const unreadId = item.unreadMarkerMsgId && msgIds.has(item.unreadMarkerMsgId) ? item.unreadMarkerMsgId : null;
+          return {
+            id: typeof item.id === "string" && item.id ? item.id : `chat-${idx}-${Date.now()}`,
+            isGroup: Boolean(item.isGroup),
+            name: typeof item.name === "string" && item.name.trim() ? item.name.trim() : "AU Chat",
+            pfp: typeof item.pfp === "string" && item.pfp ? item.pfp : (item.isGroup ? GROUP_AVATAR : CONY_AVATAR),
+            preview: typeof item.preview === "string" ? item.preview : "",
+            lastTime: typeof item.lastTime === "string" ? item.lastTime : "03.27",
+            unreadMarkerMsgId: unreadId,
+            unreadBannerLabel: typeof item.unreadBannerLabel === "string" && item.unreadBannerLabel.trim()
+              ? item.unreadBannerLabel.trim()
+              : "Unread messages below",
+            members: Array.isArray(item.members)
+              ? item.members.map((m, mIdx) => ({
+                  id: m && m.id ? m.id : `mem-${mIdx}-${Date.now()}`,
+                  name: m && m.name ? m.name : `Member ${mIdx + 1}`,
+                  pfp: m && m.pfp ? m.pfp : CONY_AVATAR
+                }))
+              : [],
+            messages: msgs
+          };
+        });
+
+        const activeChatExists = chats.some((c) => c.id === raw.activeChatId);
+        const activeChatId = activeChatExists ? raw.activeChatId : chats[0].id;
+
+        return {
+          theme,
+          activeTab,
+          activeScreen,
+          activeChatId,
+          activeGroupMemberId: typeof raw.activeGroupMemberId === "string" ? raw.activeGroupMemberId : null,
+          replyingToMsgId: typeof raw.replyingToMsgId === "string" ? raw.replyingToMsgId : null,
+          keyboardOpen: Boolean(raw.keyboardOpen),
+          croppedScreenshot: Boolean(raw.croppedScreenshot),
+          shiftActive: Boolean(raw.shiftActive),
+          callActive: Boolean(raw.callActive),
+          callSeconds: Number.isFinite(Number(raw.callSeconds)) ? Math.max(0, Math.floor(Number(raw.callSeconds))) : 0,
+          customStickers: Array.isArray(raw.customStickers) ? raw.customStickers : [],
+          chats
+        };
+      }
+
+      function writeLocalAndWindow(serialized) {
+        memoryFallbackState = serialized;
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, serialized);
+          }
+        } catch (_err) {
+          // Ignore storage quota or sandbox restriction
+        }
+        try {
+          if (typeof window.name === "string" && (!window.name.startsWith(WINDOW_NAME_PREFIX) || window.name.length < 400000)) {
+            window.name = WINDOW_NAME_PREFIX + serialized;
+          }
+        } catch (_err) {
+          // Ignore window.name error
+        }
+      }
+
+      function readLocalAndWindow() {
+        if (memoryFallbackState) {
+          try {
+            return JSON.parse(memoryFallbackState);
+          } catch (_err) {
+            // Continue
+          }
+        }
+        try {
+          if (window.localStorage) {
+            const rawLs = window.localStorage.getItem(STORAGE_KEY);
+            if (rawLs) return JSON.parse(rawLs);
+          }
+        } catch (_err) {
+          // Continue
+        }
+        try {
+          if (typeof window.name === "string" && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+            const rawWn = window.name.slice(WINDOW_NAME_PREFIX.length);
+            if (rawWn) return JSON.parse(rawWn);
+          }
+        } catch (_err) {
+          // Continue
+        }
+        return null;
+      }
+
+      function openDb() {
+        return new Promise((resolve) => {
+          try {
+            if (!("indexedDB" in window)) return resolve(null);
+            const req = window.indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(DB_STORE)) {
+                db.createObjectStore(DB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (_err) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function saveStateToIndexedDb(serialized) {
+        try {
+          const db = await openDb();
+          if (!db) return;
+          await new Promise((resolve) => {
+            const tx = db.transaction(DB_STORE, "readwrite");
+            const store = tx.objectStore(DB_STORE);
+            store.put(serialized, STORAGE_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch (_err) {
+          // Safe fallback already saved
+        }
+      }
+
+      async function loadStateFromIndexedDb() {
+        try {
+          const db = await openDb();
+          if (!db) return null;
+          return await new Promise((resolve) => {
+            const tx = db.transaction(DB_STORE, "readonly");
+            const store = tx.objectStore(DB_STORE);
+            const req = store.get(STORAGE_KEY);
+            req.onsuccess = () => {
+              if (!req.result) return resolve(null);
+              try {
+                resolve(JSON.parse(req.result));
+              } catch (_err) {
+                resolve(null);
+              }
+            };
+            req.onerror = () => resolve(null);
+          });
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function compressImageFile(file, maxSize = 260, quality = 0.76) {
+        return new Promise((resolve, reject) => {
+          if (!file) return reject(new Error("No file selected"));
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const w = img.width || maxSize;
+                const h = img.height || maxSize;
+                const ratio = Math.min(1, maxSize / Math.max(w, h));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(w * ratio));
+                canvas.height = Math.max(1, Math.round(h * ratio));
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return resolve(String(reader.result));
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", quality));
+              } catch (_err) {
+                resolve(String(reader.result));
+              }
+            };
+            img.onerror = () => reject(new Error("Invalid image"));
+            img.src = String(reader.result);
+          };
+          reader.onerror = () => reject(new Error("Read error"));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function makeEmojiStickerDataUri(emoji, caption) {
+        const cleanCaption = (caption || "").slice(0, 14);
+        return svgDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+            <rect width="140" height="140" rx="26" fill="#ffffff" fill-opacity="0.72"/>
+            <text x="70" y="76" text-anchor="middle" font-size="54">${escapeXml(emoji || "💖")}</text>
+            ${cleanCaption ? `<text x="70" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#3a2830">${escapeXml(cleanCaption)}</text>` : ""}
+          </svg>
+        `);
+      }
+
+      /* ===================================================================
+         3. APPLICATION STATE & HELPERS
+         =================================================================== */
+      let state = normalizeState(readLocalAndWindow());
+      let callIntervalId = null;
+      let playingAudioTimer = null;
+      let activePlayingMsgId = null;
+
+      function persistState() {
+        try {
+          const serialized = JSON.stringify(state);
+          writeLocalAndWindow(serialized);
+          saveStateToIndexedDb(serialized);
+        } catch (_err) {
+          // Guard against serialization errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeXml(str) {
+        return escapeHtml(str).replace(/'/g, "&apos;");
+      }
+
+      function nowTimeStr() {
+        const d = new Date();
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        return `${hh}.${mm}`;
+      }
+
+      function getActiveChat() {
+        const found = state.chats.find((c) => c.id === state.activeChatId);
+        return found || state.chats[0];
+      }
+
+      function getUnreadBelowCount(chat) {
+        if (!chat || !chat.unreadMarkerMsgId || !Array.isArray(chat.messages)) return 0;
+        const idx = chat.messages.findIndex((m) => m.id === chat.unreadMarkerMsgId);
+        if (idx === -1) return 0;
+        return chat.messages.slice(idx).filter((m) => m && m.type !== "date" && m.type !== "unsent").length;
+      }
+
+      function formatCallDuration(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${mm}:${ss}`;
+      }
+
+      function triggerUnsentToast(text) {
+        const toast = document.getElementById("unsent-toast");
+        if (!toast) return;
+        toast.textContent = text || "You unsent a message.";
+        toast.classList.add("visible");
+        clearTimeout(triggerUnsentToast._t);
+        triggerUnsentToast._t = setTimeout(() => {
+          toast.classList.remove("visible");
+        }, 1800);
+      }
+
+      /* ===================================================================
+         4. MODAL SYSTEM
+         =================================================================== */
+      function openModal(htmlContent) {
+        const backdrop = document.getElementById("modal-backdrop");
+        const card = document.getElementById("modal-card");
+        card.innerHTML = htmlContent;
+        backdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        const backdrop = document.getElementById("modal-backdrop");
+        backdrop.classList.remove("open");
+      }
+
+      /* ===================================================================
+         5. THEME, SCREEN NAVIGATION & BOTTOM TAB RENDERING
+         =================================================================== */
+      function applyTheme() {
+        const frame = document.getElementById("phone-frame");
+        frame.setAttribute("data-theme", state.theme);
+        frame.classList.toggle("cropped-mode", Boolean(state.croppedScreenshot));
+
+        const stickerIcon = document.getElementById("sticker-toolbar-icon");
+        if (stickerIcon) {
+          stickerIcon.src = state.theme === "dark" ? BROWN_STICKER : CONY_AVATAR;
+        }
+      }
+
+      function showScreen(screenName) {
+        state.activeScreen = screenName;
+        document.getElementById("screen-chats").classList.toggle("active", screenName === "chats");
+        document.getElementById("screen-room").classList.toggle("active", screenName === "room");
+        document.getElementById("screen-call").classList.toggle("active", screenName === "call");
+        persistState();
+      }
+
+      function renderBottomNavIcons() {
+        const isDark = state.theme === "dark";
+        const stroke = isDark ? "#f2f2f5" : "#221c1e";
+
+        document.getElementById("nav-icon-home").innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#ff4d8d" stroke="#ff4d8d" stroke-width="1.5">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        `;
+
+        document.getElementById("nav-icon-chats").innerHTML = `
+          <img src="${CONY_AVATAR}" alt="Chats" style="width:20px;height:20px;border-radius:999px;object-fit:cover;" />
+        `;
+
+        document.getElementById("nav-icon-news").innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2">
+            <path d="M4 10h16v4H4z" fill="#fb7185" fill-opacity="0.35"/>
+            <path d="M4 10l4-4h8l4 4M4 14l4 4h8l4-4"/>
+          </svg>
+        `;
+
+        document.getElementById("nav-icon-calls").innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2">
+            <circle cx="12" cy="12" r="8" fill="#d97757" fill-opacity="0.3"/>
+            <circle cx="9.5" cy="10" r="1.1" fill="${stroke}"/>
+            <circle cx="14.5" cy="10" r="1.1" fill="${stroke}"/>
+            <circle cx="12" cy="14" r="1.1" fill="${stroke}"/>
+          </svg>
+        `;
+      }
+
+      /* ===================================================================
+         6. CHATS LIST RENDERING & EDITING
+         =================================================================== */
+      function renderChatsList() {
+        renderBottomNavIcons();
+        const heading = document.getElementById("main-screen-heading");
+        const container = document.getElementById("chats-scroll-area");
+        const tabLabels = {
+          home: "Home",
+          chats: "Chats",
+          news: "News",
+          calls: "Calls"
+        };
+        heading.textContent = tabLabels[state.activeTab] || "Chats";
+
+        if (state.activeTab === "home") {
+          container.innerHTML = `
+            <div style="padding:12px 6px;">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--bg-surface);border:1px solid var(--border-subtle);margin-bottom:12px;">
+                <img src="${CONY_AVATAR}" alt="AU Profile" style="width:48px;height:48px;border-radius:999px;object-fit:cover;" />
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:700;font-size:14.5px;">AU Storyteller</div>
+                  <div style="font-size:12px;color:var(--text-secondary);">Tap to create a new chat or group for your AU</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button id="home-btn-new-chat" type="button" class="btn-primary">+ New Chat</button>
+                <button id="home-btn-new-group" type="button" class="btn-secondary">+ New Group</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("home-btn-new-chat").addEventListener("click", openCreateChatModal);
+          document.getElementById("home-btn-new-group").addEventListener("click", openCreateGroupModal);
+          return;
+        }
+
+        if (state.activeTab === "news") {
+          container.innerHTML = `
+            <div style="padding:14px 6px;display:flex;flex-direction:column;gap:10px;">
+              <div style="padding:12px;border-radius:16px;background:var(--bg-surface);border:1px solid var(--border-subtle);">
+                <div style="font-size:11px;font-weight:700;color:var(--accent);">AU SCENE TIP</div>
+                <div style="font-size:13px;font-weight:600;margin-top:2px;">Tap any bubble to star, reply, or place "Unread messages below"</div>
+                <div style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;">Press & hold the pink send arrow for ~420ms to send an incoming message.</div>
+              </div>
+              <div style="padding:12px;border-radius:16px;background:var(--bg-surface);border:1px solid var(--border-subtle);">
+                <div style="font-size:11px;font-weight:700;color:var(--accent);">PERMANENT SAVE</div>
+                <div style="font-size:13px;font-weight:600;margin-top:2px;">All chats, groups & stickers save automatically</div>
+                <div style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;">You can also export/import a .json backup anytime from the top-left menu.</div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.activeTab === "calls") {
+          container.innerHTML = state.chats.map((chat) => `
+            <div class="chat-row" data-call-chat="${chat.id}">
+              <div class="chat-row-left">
+                <img src="${chat.pfp}" alt="${escapeHtml(chat.name)}" class="avatar-img" />
+                <div class="chat-row-meta">
+                  <div class="chat-row-name">${escapeHtml(chat.name)}</div>
+                  <div class="chat-row-preview">Tap to launch fake call simulator</div>
+                </div>
+              </div>
+              <span class="group-badge">Call</span>
+            </div>
+          `).join("");
+
+          container.querySelectorAll("[data-call-chat]").forEach((row) => {
+            row.addEventListener("click", () => {
+              state.activeChatId = row.getAttribute("data-call-chat");
+              openFakeCallScreen(false);
+            });
+          });
+          return;
+        }
+
+        // Default: Chats list
+        container.innerHTML = state.chats.map((chat) => {
+          const unreadCount = getUnreadBelowCount(chat);
+          const badgeHtml = unreadCount > 0
+            ? `<span class="unread-count-badge">${unreadCount}</span>`
+            : "";
+          const groupTag = chat.isGroup
+            ? `<span class="group-badge">Group · ${chat.members.length + 1}</span>`
+            : "";
+
+          return `
+            <div class="chat-row" data-open-chat="${chat.id}">
+              <div class="chat-row-left">
+                <img src="${chat.pfp}" alt="${escapeHtml(chat.name)}" class="avatar-img" data-edit-pfp="${chat.id}" title="Tap to change photo" />
+                <div class="chat-row-meta">
+                  <div class="chat-row-name-line">
+                    <span class="chat-row-name">${escapeHtml(chat.name)}</span>
+                    ${groupTag}
+                  </div>
+                  <div class="chat-row-preview">${escapeHtml(chat.preview || "")}</div>
+                </div>
+              </div>
+              <div class="chat-row-right">
+                <span class="chat-row-time">${escapeHtml(chat.lastTime || "")}</span>
+                ${badgeHtml}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-edit-pfp]").forEach((img) => {
+          img.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const cid = img.getAttribute("data-edit-pfp");
+            openEditProfileModal(cid);
+          });
+        });
+
+        container.querySelectorAll("[data-open-chat]").forEach((row) => {
+          row.addEventListener("click", () => {
+            const cid = row.getAttribute("data-open-chat");
+            openRoomChat(cid);
+          });
+        });
+      }
+
+      function openCreateChatModal() {
+        openModal(`
+          <h3 style="margin:0 0 10px 0;font-size:15.5px;font-weight:700;">New 1-on-1 Chat</h3>
+          <label class="form-label">Contact / Character Name</label>
+          <input id="new-chat-name" type="text" class="form-input" placeholder="e.g. haruto" style="margin-bottom:10px;" />
+          <label class="form-label">First Message (Optional)</label>
+          <input id="new-chat-msg" type="text" class="form-input" placeholder="haii udah sampe?" style="margin-bottom:12px;" />
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn-secondary" id="modal-cancel-btn">Cancel</button>
+            <button type="button" class="btn-primary" id="modal-create-chat-btn">Create</button>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+        document.getElementById("modal-create-chat-btn").addEventListener("click", () => {
+          const nameVal = (document.getElementById("new-chat-name").value || "").trim() || "New AU";
+          const firstMsg = (document.getElementById("new-chat-msg").value || "").trim();
+          const t = nowTimeStr();
+          const newChat = {
+            id: `chat-${Date.now()}`,
+            isGroup: false,
+            name: nameVal,
+            pfp: CONY_AVATAR,
+            preview: firstMsg || "",
+            lastTime: t,
+            unreadMarkerMsgId: null,
+            unreadBannerLabel: "Unread messages below",
+            members: [],
+            messages: firstMsg
+              ? [{ id: `m-${Date.now()}`, type: "text", sender: "partner", text: firstMsg, time: t, status: "Read", starred: false }]
+              : []
+          };
+          state.chats.unshift(newChat);
+          persistState();
+          closeModal();
+          openRoomChat(newChat.id);
+        });
+      }
+
+      function openCreateGroupModal() {
+        openModal(`
+          <h3 style="margin:0 0 10px 0;font-size:15.5px;font-weight:700;">Create Group Chat</h3>
+          <label class="form-label">Group Name</label>
+          <input id="new-grp-name" type="text" class="form-input" placeholder="e.g. Anak Basket AU" style="margin-bottom:10px;" />
+          <label class="form-label">Members (comma separated)</label>
+          <input id="new-grp-members" type="text" class="form-input" value="Sora, Ren, Kai" style="margin-bottom:12px;" />
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn-secondary" id="modal-cancel-btn">Cancel</button>
+            <button type="button" class="btn-primary" id="modal-create-grp-btn">Create Group</button>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+        document.getElementById("modal-create-grp-btn").addEventListener("click", () => {
+          const gName = (document.getElementById("new-grp-name").value || "").trim() || "AU Group";
+          const rawMembers = (document.getElementById("new-grp-members").value || "")
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const memberList = (rawMembers.length ? rawMembers : ["Member 1", "Member 2"]).map((mName, i) => ({
+            id: `mem-${Date.now()}-${i}`,
+            name: mName,
+            pfp: i % 2 === 0 ? CONY_AVATAR : GROUP_AVATAR
+          }));
+
+          const newGroup = {
+            id: `grp-${Date.now()}`,
+            isGroup: true,
+            name: gName,
+            pfp: GROUP_AVATAR,
+            preview: `${memberList[0].name} joined the group`,
+            lastTime: nowTimeStr(),
+            unreadMarkerMsgId: null,
+            unreadBannerLabel: "Unread messages below",
+            members: memberList,
+            messages: [
+              {
+                id: `gm-${Date.now()}`,
+                type: "text",
+                sender: "member",
+                memberId: memberList[0].id,
+                text: "halo grup baru!",
+                time: nowTimeStr(),
+                status: "Read",
+                starred: false
+              }
+            ]
+          };
+          state.chats.unshift(newGroup);
+          state.activeGroupMemberId = memberList[0].id;
+          persistState();
+          closeModal();
+          openRoomChat(newGroup.id);
+        });
+      }
+
+      function openEditProfileModal(chatId) {
+        const chat = state.chats.find((c) => c.id === chatId);
+        if (!chat) return;
+
+        openModal(`
+          <h3 style="margin:0 0 10px 0;font-size:15.5px;font-weight:700;">${chat.isGroup ? "Edit Group" : "Edit Contact"}</h3>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <img id="edit-pfp-preview" src="${chat.pfp}" alt="Avatar" style="width:54px;height:54px;border-radius:999px;object-fit:cover;" />
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button type="button" id="btn-upload-pfp" class="btn-secondary">Upload Photo</button>
+              <button type="button" id="btn-preset-pfp" class="btn-secondary">Preset Avatar</button>
+            </div>
+            <input id="edit-pfp-file" type="file" accept="image/*" style="display:none;" />
+          </div>
+
+          <label class="form-label">Display Name</label>
+          <input id="edit-chat-name" type="text" class="form-input" value="${escapeHtml(chat.name)}" style="margin-bottom:10px;" />
+
+          ${chat.isGroup ? `
+            <div style="margin-bottom:12px;">
+              <label class="form-label">Group Members</label>
+              <div id="group-members-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">
+                ${chat.members.map((m) => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:10px;background:var(--bg-elevated);">
+                    <span style="font-size:12px;font-weight:600;">${escapeHtml(m.name)}</span>
+                    <button type="button" data-remove-mem="${m.id}" class="btn-secondary" style="padding:3px 8px;font-size:10.5px;">Remove</button>
+                  </div>
+                `).join("")}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <input id="add-member-name" type="text" class="form-input" placeholder="New member name" />
+                <button type="button" id="btn-add-member" class="btn-secondary">Add</button>
+              </div>
+            </div>
+          ` : ""}
+
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
+            <button type="button" id="btn-delete-chat" class="btn-secondary" style="color:#e11d48;">Delete</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+              <button type="button" id="modal-save-chat-btn" class="btn-primary">Save</button>
+            </div>
+          </div>
+        `);
+
+        let tempAvatar = chat.pfp;
+        const previewImg = document.getElementById("edit-pfp-preview");
+        const fileInp = document.getElementById("edit-pfp-file");
+
+        document.getElementById("btn-upload-pfp").addEventListener("click", () => fileInp.click());
+        fileInp.addEventListener("change", async () => {
+          if (fileInp.files && fileInp.files[0]) {
+            try {
+              tempAvatar = await compressImageFile(fileInp.files[0], 240, 0.75);
+              previewImg.src = tempAvatar;
+            } catch (_err) {
+              // Ignore invalid file
+            }
+          }
+        });
+
+        document.getElementById("btn-preset-pfp").addEventListener("click", () => {
+          tempAvatar = tempAvatar === CONY_AVATAR ? GROUP_AVATAR : CONY_AVATAR;
+          previewImg.src = tempAvatar;
+        });
+
+        if (chat.isGroup) {
+          document.getElementById("btn-add-member").addEventListener("click", () => {
+            const mName = (document.getElementById("add-member-name").value || "").trim();
+            if (!mName) return;
+            chat.members.push({
+              id: `mem-${Date.now()}`,
+              name: mName,
+              pfp: chat.members.length % 2 === 0 ? CONY_AVATAR : GROUP_AVATAR
+            });
+            persistState();
+            openEditProfileModal(chat.id);
+          });
+
+          document.querySelectorAll("[data-remove-mem]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const mid = btn.getAttribute("data-remove-mem");
+              chat.members = chat.members.filter((m) => m.id !== mid);
+              if (state.activeGroupMemberId === mid) {
+                state.activeGroupMemberId = chat.members[0] ? chat.members[0].id : null;
+              }
+              persistState();
+              openEditProfileModal(chat.id);
+            });
+          });
+        }
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+        document.getElementById("modal-save-chat-btn").addEventListener("click", () => {
+          chat.name = (document.getElementById("edit-chat-name").value || "").trim() || chat.name;
+          chat.pfp = tempAvatar;
+          persistState();
+          renderChatsList();
+          if (state.activeChatId === chat.id) renderRoomHeader();
+          closeModal();
+        });
+
+        document.getElementById("btn-delete-chat").addEventListener("click", () => {
+          if (state.chats.length <= 1) {
+            chat.messages = [];
+            chat.unreadMarkerMsgId = null;
+            chat.preview = "";
+          } else {
+            state.chats = state.chats.filter((c) => c.id !== chat.id);
+            if (state.activeChatId === chat.id) {
+              state.activeChatId = state.chats[0].id;
+            }
+          }
+          persistState();
+          closeModal();
+          showScreen("chats");
+          renderChatsList();
+        });
+      }
+
+      /* ===================================================================
+         7. ROOMCHAT RENDERING, UNREAD DIVIDER & TAP-TO-EDIT ACTIONS
+         =================================================================== */
+      function openRoomChat(chatId) {
+        state.activeChatId = chatId;
+        state.replyingToMsgId = null;
+        const chat = getActiveChat();
+        if (chat.isGroup && chat.members.length > 0) {
+          const valid = chat.members.some((m) => m.id === state.activeGroupMemberId);
+          if (!valid) state.activeGroupMemberId = chat.members[0].id;
+        }
+        renderRoomHeader();
+        renderReplyBanner();
+        renderMessages();
+        showScreen("room");
+
+        const unreadCount = getUnreadBelowCount(chat);
+        if (unreadCount > 0) {
+          setTimeout(() => jumpToUnreadDivider(false), 30);
+        } else {
+          scrollMessagesToBottom();
+        }
+      }
+
+      function renderRoomHeader() {
+        const chat = getActiveChat();
+        document.getElementById("room-header-title").textContent = chat.name;
+      }
+
+      function scrollMessagesToBottom() {
+        const canvas = document.getElementById("messages-canvas");
+        if (canvas) canvas.scrollTop = canvas.scrollHeight;
+      }
+
+      function jumpToUnreadDivider(smooth = true) {
+        const el = document.getElementById("unread-below-divider");
+        const canvas = document.getElementById("messages-canvas");
+        if (!el || !canvas) return false;
+        const offset = Math.max(0, el.offsetTop - 14);
+        canvas.scrollTo({ top: offset, behavior: smooth ? "smooth" : "auto" });
+        el.classList.add("highlight");
+        setTimeout(() => el.classList.remove("highlight"), 850);
+        return true;
+      }
+
+      function getMemberInfo(chat, memberId) {
+        if (!chat.isGroup) return { name: chat.name, pfp: chat.pfp };
+        const found = (chat.members || []).find((m) => m.id === memberId);
+        return found || (chat.members && chat.members[0]) || { name: chat.name, pfp: chat.pfp };
+      }
+
+      function renderMessages() {
+        const chat = getActiveChat();
+        const canvas = document.getElementById("messages-canvas");
+        const messages = Array.isArray(chat.messages) ? chat.messages : [];
+
+        if (!messages.length) {
+          canvas.innerHTML = `
+            <div style="text-align:center;padding:40px 16px;font-size:12px;color:var(--text-muted);">
+              No messages yet. Type below and tap send (right) or press &amp; hold send (left).
+            </div>
+          `;
+          return;
+        }
+
+        const htmlParts = [];
+
+        for (const msg of messages) {
+          if (!msg || typeof msg !== "object") continue;
+
+          if (msg.type === "date") {
+            htmlParts.push(`
+              <div class="date-divider-wrap">
+                <span class="date-pill" data-edit-date="${msg.id}">${escapeHtml(msg.label || "Today")}</span>
+              </div>
+            `);
+            continue;
+          }
+
+          const unreadBannerHtml = chat.unreadMarkerMsgId === msg.id ? `
+            <div id="unread-below-divider" class="unread-divider-wrap">
+              <div class="unread-divider-line"></div>
+              <button type="button" class="unread-divider-btn" data-unread-banner-btn="true">
+                ${escapeHtml(chat.unreadBannerLabel || "Unread messages below")}
+              </button>
+              <div class="unread-divider-line"></div>
+            </div>
+          ` : "";
+
+          if (msg.type === "unsent") {
+            const label = msg.unsentLabel || (msg.sender === "me" ? "You unsent a message." : `${chat.name} unsent a message.`);
+            htmlParts.push(`
+              ${unreadBannerHtml}
+              <div class="unsent-notice-wrap" data-msg-action="${msg.id}">
+                <span class="unsent-pill">${escapeHtml(label)}</span>
+              </div>
+            `);
+            continue;
+          }
+
+          const isMe = msg.sender === "me";
+          const senderInfo = getMemberInfo(chat, msg.memberId);
+          const rowClass = isMe ? "outgoing" : "incoming";
+          const colClass = isMe ? "right" : "left";
+          const bubbleClass = isMe ? "right" : "left";
+
+          let replyHtml = "";
+          if (msg.replyTo) {
+            replyHtml = `
+              <div class="reply-quote-box">
+                <div class="reply-quote-head">
+                  <img src="${escapeHtml(msg.replyTo.pfp || CONY_AVATAR)}" alt="" style="width:16px;height:16px;border-radius:999px;object-fit:cover;" />
+                  <span>${escapeHtml(msg.replyTo.senderName || "")}</span>
+                </div>
+                <div class="reply-quote-sub">${escapeHtml(msg.replyTo.sub || "")}</div>
+                <div class="reply-quote-body">${escapeHtml(msg.replyTo.text || "")}</div>
+              </div>
+            `;
+          }
+
+          let bodyHtml = "";
+          if (msg.type === "sticker") {
+            bodyHtml = `
+              <div class="sticker-box" data-msg-action="${msg.id}">
+                <img src="${escapeHtml(msg.src || BROWN_STICKER)}" alt="${escapeHtml(msg.label || "Sticker")}" />
+              </div>
+            `;
+          } else if (msg.type === "photo") {
+            bodyHtml = `
+              <img src="${escapeHtml(msg.src || CONY_AVATAR)}" alt="Photo" class="photo-msg-img" data-msg-action="${msg.id}" />
+            `;
+          } else if (msg.type === "location") {
+            bodyHtml = `
+              <div class="location-card" data-msg-action="${msg.id}">
+                <div class="location-map">📍 Map Pin</div>
+                <div class="location-info">
+                  <div class="location-title">${escapeHtml(msg.placeName || "Shared Location")}</div>
+                  <div class="location-addr">${escapeHtml(msg.address || "Pinned on AU Map")}</div>
+                </div>
+              </div>
+            `;
+          } else if (msg.type === "vn") {
+            const isPlaying = activePlayingMsgId === msg.id;
+            bodyHtml = `
+              <div class="bubble ${bubbleClass} vn-pill ${isPlaying ? "playing" : ""}" data-msg-action="${msg.id}">
+                <button type="button" class="vn-play-btn" data-vn-play="${msg.id}">${isPlaying ? "❚❚" : "▶"}</button>
+                <div class="vn-bars">
+                  <span class="vn-bar"></span>
+                  <span class="vn-bar" style="height:13px;"></span>
+                  <span class="vn-bar" style="height:7px;"></span>
+                  <span class="vn-bar" style="height:12px;"></span>
+                  <span class="vn-bar" style="height:6px;"></span>
+                  <span class="vn-bar" style="height:11px;"></span>
+                </div>
+                <span style="font-size:11px;font-weight:600;">${escapeHtml(msg.duration || "0:05")}</span>
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <div class="bubble ${bubbleClass}" data-msg-action="${msg.id}">${escapeHtml(msg.text || "")}</div>
+            `;
+          }
+
+          const statusHtml = isMe && msg.status && msg.status !== "None"
+            ? `<span>${escapeHtml(msg.status)}</span>`
+            : "";
+          const starHtml = msg.starred ? `<span class="star-tag">★</span>` : "";
+
+          const metaHtml = `
+            <div class="msg-meta ${colClass}">
+              ${starHtml}
+              ${statusHtml}
+              <span>${escapeHtml(msg.time || "")}</span>
+            </div>
+          `;
+
+          const avatarHtml = !isMe
+            ? `<img src="${escapeHtml(senderInfo.pfp)}" alt="${escapeHtml(senderInfo.name)}" class="msg-avatar" />`
+            : "";
+
+          const groupNameHtml = chat.isGroup && !isMe
+            ? `<span class="group-sender-label">${escapeHtml(senderInfo.name)}</span>`
+            : "";
+
+          htmlParts.push(`
+            ${unreadBannerHtml}
+            <div class="msg-row ${rowClass}">
+              ${avatarHtml}
+              <div class="msg-cluster" data-msg-action="${msg.id}">
+                ${isMe ? metaHtml : ""}
+                <div class="msg-column ${colClass}">
+                  ${groupNameHtml}
+                  ${replyHtml}
+                  ${bodyHtml}
+                </div>
+                ${!isMe ? metaHtml : ""}
+              </div>
+            </div>
+          `);
+        }
+
+        canvas.innerHTML = htmlParts.join("");
+
+        canvas.querySelectorAll("[data-edit-date]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const did = el.getAttribute("data-edit-date");
+            const dMsg = chat.messages.find((m) => m.id === did);
+            if (!dMsg) return;
+            openModal(`
+              <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">Edit Date Divider</h3>
+              <input id="edit-date-val" type="text" class="form-input" value="${escapeHtml(dMsg.label)}" style="margin-bottom:12px;" />
+              <div style="display:flex;justify-content:space-between;gap:8px;">
+                <button type="button" id="btn-del-date" class="btn-secondary" style="color:#e11d48;">Delete</button>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+                  <button type="button" id="modal-save-date-btn" class="btn-primary">Save</button>
+                </div>
+              </div>
+            `);
+            document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+            document.getElementById("btn-del-date").addEventListener("click", () => {
+              chat.messages = chat.messages.filter((m) => m.id !== did);
+              persistState();
+              renderMessages();
+              closeModal();
+            });
+            document.getElementById("modal-save-date-btn").addEventListener("click", () => {
+              dMsg.label = (document.getElementById("edit-date-val").value || "").trim() || dMsg.label;
+              persistState();
+              renderMessages();
+              closeModal();
+            });
+          });
+        });
+
+        canvas.querySelectorAll("[data-unread-banner-btn]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openUnreadBannerModal(chat);
+          });
+        });
+
+        canvas.querySelectorAll("[data-vn-play]").forEach((playBtn) => {
+          playBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const mid = playBtn.getAttribute("data-vn-play");
+            togglePlayVoiceNote(mid);
+          });
+        });
+
+        canvas.querySelectorAll("[data-msg-action]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            if (e.target.closest("[data-vn-play]")) return;
+            e.stopPropagation();
+            const mid = el.getAttribute("data-msg-action");
+            openMessageActionModal(mid);
+          });
+        });
+      }
+
+      function togglePlayVoiceNote(msgId) {
+        if (activePlayingMsgId === msgId) {
+          activePlayingMsgId = null;
+          clearTimeout(playingAudioTimer);
+          renderMessages();
+          return;
+        }
+        activePlayingMsgId = msgId;
+        clearTimeout(playingAudioTimer);
+        renderMessages();
+        playingAudioTimer = setTimeout(() => {
+          activePlayingMsgId = null;
+          renderMessages();
+        }, 2500);
+      }
+
+      function openUnreadBannerModal(chat) {
+        openModal(`
+          <h3 style="margin:0 0 8px 0;font-size:15px;font-weight:700;">Unread Messages Below</h3>
+          <label class="form-label">Banner Text</label>
+          <input id="unread-label-input" type="text" class="form-input" value="${escapeHtml(chat.unreadBannerLabel || "Unread messages below")}" style="margin-bottom:12px;" />
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+            <button type="button" id="btn-remove-unread" class="btn-secondary" style="color:#e11d48;">Remove Banner</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="btn-jump-unread" class="btn-secondary">Jump</button>
+              <button type="button" id="btn-save-unread" class="btn-primary">Save</button>
+            </div>
+          </div>
+        `);
+
+        document.getElementById("btn-remove-unread").addEventListener("click", () => {
+          chat.unreadMarkerMsgId = null;
+          persistState();
+          renderMessages();
+          renderChatsList();
+          closeModal();
+        });
+
+        document.getElementById("btn-jump-unread").addEventListener("click", () => {
+          closeModal();
+          jumpToUnreadDivider(true);
+        });
+
+        document.getElementById("btn-save-unread").addEventListener("click", () => {
+          chat.unreadBannerLabel = (document.getElementById("unread-label-input").value || "").trim() || "Unread messages below";
+          persistState();
+          renderMessages();
+          renderChatsList();
+          closeModal();
+        });
+      }
+
+      function openMessageActionModal(msgId) {
+        const chat = getActiveChat();
+        const msg = chat.messages.find((m) => m.id === msgId);
+        if (!msg) return;
+
+        if (msg.type === "unsent") {
+          openModal(`
+            <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">Unsent Notice</h3>
+            <label class="form-label">Notice Text</label>
+            <input id="unsent-edit-text" type="text" class="form-input" value="${escapeHtml(msg.unsentLabel || "You unsent a message.")}" style="margin-bottom:12px;" />
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <button type="button" id="btn-del-unsent" class="btn-secondary" style="color:#e11d48;">Delete</button>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+                <button type="button" id="modal-save-unsent" class="btn-primary">Save</button>
+              </div>
+            </div>
+          `);
+          document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+          document.getElementById("btn-del-unsent").addEventListener("click", () => {
+            chat.messages = chat.messages.filter((m) => m.id !== msgId);
+            if (chat.unreadMarkerMsgId === msgId) chat.unreadMarkerMsgId = null;
+            persistState();
+            renderMessages();
+            renderChatsList();
+            closeModal();
+          });
+          document.getElementById("modal-save-unsent").addEventListener("click", () => {
+            msg.unsentLabel = (document.getElementById("unsent-edit-text").value || "").trim() || "You unsent a message.";
+            persistState();
+            renderMessages();
+            closeModal();
+          });
+          return;
+        }
+
+        const hasTextField = msg.type === "text" || msg.type === "vn" || msg.type === "location";
+        const initialFieldVal = msg.type === "text"
+          ? (msg.text || "")
+          : msg.type === "vn"
+            ? (msg.duration || "0:05")
+            : msg.type === "location"
+              ? (msg.placeName || "")
+              : "";
+
+        const isUnreadHere = chat.unreadMarkerMsgId === msg.id;
+
+        openModal(`
+          <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">Message Actions</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;">
+            <button type="button" id="act-reply" class="btn-secondary">↩ Reply</button>
+            <button type="button" id="act-star" class="btn-secondary">${msg.starred ? "★ Unstar" : "☆ Star"}</button>
+            <button type="button" id="act-status" class="btn-secondary">Status: ${escapeHtml(msg.status || "Read")}</button>
+            <button type="button" id="act-unsent" class="btn-secondary">🚫 Unsend</button>
+            <button type="button" id="act-unread-here" class="btn-secondary" style="grid-column:1 / -1;${isUnreadHere ? "background:var(--accent);color:#fff;" : ""}">
+              ${isUnreadHere ? '✓ Remove "Unread messages below" Here' : '▼ Place "Unread messages below" Here'}
+            </button>
+          </div>
+
+          <label class="form-label">Timestamp</label>
+          <input id="act-time" type="text" class="form-input" value="${escapeHtml(msg.time || "03.27")}" style="margin-bottom:8px;" />
+
+          ${hasTextField ? `
+            <label class="form-label">${msg.type === "vn" ? "Duration" : msg.type === "location" ? "Place Name" : "Message Text"}</label>
+            <input id="act-text" type="text" class="form-input" value="${escapeHtml(initialFieldVal)}" style="margin-bottom:10px;" />
+          ` : `<div style="height:4px;"></div>`}
+
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" id="act-delete" class="btn-secondary" style="color:#e11d48;">Delete</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+              <button type="button" id="act-save" class="btn-primary">Save</button>
+            </div>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+
+        document.getElementById("act-reply").addEventListener("click", () => {
+          state.replyingToMsgId = msg.id;
+          persistState();
+          renderReplyBanner();
+          closeModal();
+          document.getElementById("chat-message-input").focus();
+        });
+
+        document.getElementById("act-star").addEventListener("click", () => {
+          msg.starred = !msg.starred;
+          persistState();
+          renderMessages();
+          closeModal();
+        });
+
+        document.getElementById("act-status").addEventListener("click", () => {
+          const cycle = ["Read", "Delivered", "None"];
+          const idx = cycle.indexOf(msg.status || "Read");
+          msg.status = cycle[(idx + 1) % cycle.length];
+          persistState();
+          renderMessages();
+          closeModal();
+        });
+
+        document.getElementById("act-unsent").addEventListener("click", () => {
+          msg.type = "unsent";
+          msg.starred = false;
+          msg.unsentLabel = msg.sender === "me" ? "You unsent a message." : `${chat.name} unsent a message.`;
+          persistState();
+          renderMessages();
+          renderChatsList();
+          closeModal();
+          triggerUnsentToast(msg.unsentLabel);
+        });
+
+        document.getElementById("act-unread-here").addEventListener("click", () => {
+          chat.unreadMarkerMsgId = chat.unreadMarkerMsgId === msg.id ? null : msg.id;
+          persistState();
+          renderMessages();
+          renderChatsList();
+          closeModal();
+        });
+
+        document.getElementById("act-save").addEventListener("click", () => {
+          msg.time = (document.getElementById("act-time").value || "").trim() || msg.time || "03.27";
+          const txtEl = document.getElementById("act-text");
+          if (txtEl) {
+            const v = (txtEl.value || "").trim();
+            if (v) {
+              if (msg.type === "text") msg.text = v;
+              if (msg.type === "vn") msg.duration = v;
+              if (msg.type === "location") msg.placeName = v;
+            }
+          }
+          persistState();
+          renderMessages();
+          renderChatsList();
+          closeModal();
+        });
+
+        document.getElementById("act-delete").addEventListener("click", () => {
+          chat.messages = chat.messages.filter((m) => m.id !== msg.id);
+          if (chat.unreadMarkerMsgId === msg.id) chat.unreadMarkerMsgId = null;
+          if (state.replyingToMsgId === msg.id) state.replyingToMsgId = null;
+          persistState();
+          renderMessages();
+          renderChatsList();
+          renderReplyBanner();
+          closeModal();
+        });
+      }
+
+      /* ===================================================================
+         8. REPLY BANNER, SENDING (TAP RIGHT / HOLD LEFT) & GROUP PICKER
+         =================================================================== */
+      function renderReplyBanner() {
+        const banner = document.getElementById("reply-composer-banner");
+        const chat = getActiveChat();
+        if (!state.replyingToMsgId) {
+          banner.classList.remove("active");
+          return;
+        }
+        const target = chat.messages.find((m) => m.id === state.replyingToMsgId);
+        if (!target || target.type === "unsent" || target.type === "date") {
+          state.replyingToMsgId = null;
+          banner.classList.remove("active");
+          return;
+        }
+        const info = target.sender === "me" ? { name: "You" } : getMemberInfo(chat, target.memberId);
+        const snippet = target.type === "text" ? target.text : target.type === "vn" ? `Voice Note (${target.duration})` : `[${target.type}]`;
+        document.getElementById("reply-banner-author").textContent = `Replying to ${info.name}`;
+        document.getElementById("reply-banner-text").textContent = snippet;
+        banner.classList.add("active");
+      }
+
+      function buildReplySnapshot(chat) {
+        if (!state.replyingToMsgId) return null;
+        const target = chat.messages.find((m) => m.id === state.replyingToMsgId);
+        if (!target) return null;
+        const info = target.sender === "me"
+          ? { name: "You", pfp: CONY_AVATAR }
+          : getMemberInfo(chat, target.memberId);
+        return {
+          senderName: info.name,
+          pfp: info.pfp,
+          sub: chat.name,
+          text: target.type === "text" ? target.text : target.type === "vn" ? `Voice Note (${target.duration})` : `[${target.type}]`
+        };
+      }
+
+      function appendMessage(payload, isIncoming) {
+        const chat = getActiveChat();
+        const t = nowTimeStr();
+        const replySnap = buildReplySnapshot(chat);
+
+        let sender = "me";
+        let memberId = null;
+        if (isIncoming) {
+          if (chat.isGroup) {
+            sender = "member";
+            const chosen = chat.members.find((m) => m.id === state.activeGroupMemberId) || chat.members[0];
+            memberId = chosen ? chosen.id : null;
+          } else {
+            sender = "partner";
+          }
+        }
+
+        const msg = Object.assign({
+          id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          sender,
+          memberId,
+          time: t,
+          status: isIncoming ? "None" : "Read",
+          starred: false,
+          replyTo: replySnap
+        }, payload);
+
+        chat.messages.push(msg);
+        state.replyingToMsgId = null;
+        renderReplyBanner();
+
+        const previewLabel = msg.type === "text"
+          ? msg.text
+          : msg.type === "sticker"
+            ? "[Sticker]"
+            : msg.type === "photo"
+              ? "[Photo]"
+              : msg.type === "vn"
+                ? `[Voice Note ${msg.duration}]`
+                : msg.type === "location"
+                  ? `[Location: ${msg.placeName}]`
+                  : "[Message]";
+
+        const memName = chat.isGroup && isIncoming ? `${getMemberInfo(chat, memberId).name}: ` : "";
+        chat.preview = `${memName}${previewLabel}`;
+        chat.lastTime = t;
+
+        persistState();
+        renderMessages();
+        renderChatsList();
+        scrollMessagesToBottom();
+      }
+
+      function handleSendText(isIncoming) {
+        const input = document.getElementById("chat-message-input");
+        const text = (input.value || "").trim();
+        if (!text) return;
+        appendMessage({ type: "text", text }, isIncoming);
+        input.value = "";
+      }
+
+      function openGroupMemberPickerThenSend(textToSend) {
+        const chat = getActiveChat();
+        if (!chat.isGroup || !chat.members.length) {
+          if (textToSend) appendMessage({ type: "text", text: textToSend }, true);
+          return;
+        }
+
+        openModal(`
+          <h3 style="margin:0 0 8px 0;font-size:15px;font-weight:700;">Incoming Group Sender</h3>
+          <p style="margin:0 0 10px 0;font-size:11.5px;color:var(--text-secondary);">Choose which member sends this incoming message:</p>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${chat.members.map((m) => `
+              <button type="button" data-pick-mem="${m.id}" class="btn-secondary" style="display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:8px 10px;">
+                <img src="${m.pfp}" alt="${escapeHtml(m.name)}" style="width:28px;height:28px;border-radius:999px;object-fit:cover;" />
+                <span>${escapeHtml(m.name)}</span>
+              </button>
+            `).join("")}
+          </div>
+        `);
+
+        document.querySelectorAll("[data-pick-mem]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeGroupMemberId = btn.getAttribute("data-pick-mem");
+            renderRoomHeader();
+            closeModal();
+            if (textToSend) {
+              appendMessage({ type: "text", text: textToSend }, true);
+              document.getElementById("chat-message-input").value = "";
+            } else {
+              persistState();
+            }
+          });
+        });
+      }
+
+      /* ===================================================================
+         9. STICKERS, VOICE NOTE, LOCATION, STARRED MESSAGES & FAKE CALL
+         =================================================================== */
+      function openStickerModal() {
+        const allStickers = BUILTIN_STICKERS.concat(state.customStickers || []);
+        openModal(`
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h3 style="margin:0;font-size:15px;font-weight:700;">Stickers</h3>
+            <button type="button" id="btn-add-custom-sticker" class="btn-secondary" style="padding:5px 10px;font-size:11px;">+ Custom</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
+            ${allStickers.map((st, idx) => `
+              <button type="button" data-sticker-idx="${idx}" style="border:1px solid var(--border-subtle);background:var(--bg-elevated);border-radius:14px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <img src="${st.src}" alt="${escapeHtml(st.label)}" style="width:58px;height:58px;object-fit:contain;" />
+                <span style="font-size:10px;color:var(--text-secondary);">${escapeHtml(st.label)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:10.5px;color:var(--text-muted);">Tap = Right · Hold = Left</span>
+            <button type="button" id="modal-cancel-btn" class="btn-secondary">Close</button>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+
+        document.getElementById("btn-add-custom-sticker").addEventListener("click", () => {
+          openModal(`
+            <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">Create Custom Sticker</h3>
+            <label class="form-label">Emoji</label>
+            <input id="cust-st-emoji" type="text" class="form-input" value="🌸" style="margin-bottom:8px;" />
+            <label class="form-label">Label (Optional)</label>
+            <input id="cust-st-label" type="text" class="form-input" placeholder="gemes" style="margin-bottom:12px;" />
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+              <button type="button" id="btn-save-cust-st" class="btn-primary">Save Sticker</button>
+            </div>
+          `);
+          document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+          document.getElementById("btn-save-cust-st").addEventListener("click", () => {
+            const em = (document.getElementById("cust-st-emoji").value || "").trim() || "💖";
+            const lb = (document.getElementById("cust-st-label").value || "").trim() || em;
+            state.customStickers.push({
+              id: `cst-${Date.now()}`,
+              label: lb,
+              src: makeEmojiStickerDataUri(em, lb)
+            });
+            persistState();
+            openStickerModal();
+          });
+        });
+
+        document.querySelectorAll("[data-sticker-idx]").forEach((btn) => {
+          let holdTimer = null;
+          let held = false;
+
+          const startHold = () => {
+            held = false;
+            holdTimer = setTimeout(() => {
+              held = true;
+              const idx = Number(btn.getAttribute("data-sticker-idx"));
+              const st = allStickers[idx];
+              if (st) {
+                closeModal();
+                appendMessage({ type: "sticker", src: st.src, label: st.label }, true);
+              }
+            }, 420);
+          };
+
+          const endHold = () => {
+            clearTimeout(holdTimer);
+            if (!held) {
+              const idx = Number(btn.getAttribute("data-sticker-idx"));
+              const st = allStickers[idx];
+              if (st) {
+                closeModal();
+                appendMessage({ type: "sticker", src: st.src, label: st.label }, false);
+              }
+            }
+          };
+
+          btn.addEventListener("mousedown", startHold);
+          btn.addEventListener("touchstart", startHold, { passive: true });
+          btn.addEventListener("mouseup", endHold);
+          btn.addEventListener("touchend", endHold);
+          btn.addEventListener("mouseleave", () => clearTimeout(holdTimer));
+        });
+      }
+
+      function openVoiceNoteModal() {
+        openModal(`
+          <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">Send Voice Note</h3>
+          <label class="form-label">Duration in Seconds</label>
+          <input id="vn-seconds" type="number" min="1" max="599" value="12" class="form-input" style="margin-bottom:12px;" />
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+            <button type="button" id="btn-vn-incoming" class="btn-secondary">Send Left</button>
+            <button type="button" id="btn-vn-outgoing" class="btn-primary">Send Right</button>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+
+        const sendVn = (incoming) => {
+          const rawSec = Math.max(1, Math.min(599, parseInt(document.getElementById("vn-seconds").value, 10) || 5));
+          const mm = Math.floor(rawSec / 60);
+          const ss = String(rawSec % 60).padStart(2, "0");
+          closeModal();
+          appendMessage({ type: "vn", duration: `${mm}:${ss}` }, incoming);
+        };
+
+        document.getElementById("btn-vn-incoming").addEventListener("click", () => sendVn(true));
+        document.getElementById("btn-vn-outgoing").addEventListener("click", () => sendVn(false));
+      }
+
+      function openAttachMoreModal() {
+        openModal(`
+          <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">Insert Into Chat</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" id="ins-date" class="btn-secondary">📅 Date Divider</button>
+            <button type="button" id="ins-location" class="btn-secondary">📍 Location Pin</button>
+            <button type="button" id="ins-unsent-me" class="btn-secondary">🚫 You Unsent</button>
+            <button type="button" id="ins-unsent-peer" class="btn-secondary">🚫 Partner Unsent</button>
+          </div>
+          <div style="margin-top:12px;text-align:right;">
+            <button type="button" id="modal-cancel-btn" class="btn-secondary">Close</button>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+
+        document.getElementById("ins-date").addEventListener("click", () => {
+          const chat = getActiveChat();
+          chat.messages.push({ id: `d-${Date.now()}`, type: "date", label: "Today" });
+          persistState();
+          renderMessages();
+          scrollMessagesToBottom();
+          closeModal();
+        });
+
+        document.getElementById("ins-location").addEventListener("click", () => {
+          openModal(`
+            <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">Send Location</h3>
+            <label class="form-label">Place Name</label>
+            <input id="loc-place" type="text" class="form-input" value="KLIA Terminal 1" style="margin-bottom:8px;" />
+            <label class="form-label">Address / Note</label>
+            <input id="loc-addr" type="text" class="form-input" value="Sepang, Selangor" style="margin-bottom:12px;" />
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+              <button type="button" id="btn-send-loc-left" class="btn-secondary">Send Left</button>
+              <button type="button" id="btn-send-loc-right" class="btn-primary">Send Right</button>
+            </div>
+          `);
+          document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+          const sendLoc = (incoming) => {
+            const placeName = (document.getElementById("loc-place").value || "").trim() || "Shared Location";
+            const address = (document.getElementById("loc-addr").value || "").trim() || "Pinned Location";
+            closeModal();
+            appendMessage({ type: "location", placeName, address }, incoming);
+          };
+          document.getElementById("btn-send-loc-left").addEventListener("click", () => sendLoc(true));
+          document.getElementById("btn-send-loc-right").addEventListener("click", () => sendLoc(false));
+        });
+
+        document.getElementById("ins-unsent-me").addEventListener("click", () => {
+          const chat = getActiveChat();
+          chat.messages.push({ id: `u-${Date.now()}`, type: "unsent", sender: "me", unsentLabel: "You unsent a message." });
+          persistState();
+          renderMessages();
+          scrollMessagesToBottom();
+          closeModal();
+          triggerUnsentToast("You unsent a message.");
+        });
+
+        document.getElementById("ins-unsent-peer").addEventListener("click", () => {
+          const chat = getActiveChat();
+          const label = `${chat.name} unsent a message.`;
+          chat.messages.push({ id: `u-${Date.now()}`, type: "unsent", sender: "partner", unsentLabel: label });
+          persistState();
+          renderMessages();
+          scrollMessagesToBottom();
+          closeModal();
+          triggerUnsentToast(label);
+        });
+      }
+
+      function openStarredMessagesModal() {
+        const chat = getActiveChat();
+        const starred = chat.messages.filter((m) => m && m.starred && m.type !== "unsent" && m.type !== "date");
+
+        openModal(`
+          <h3 style="margin:0 0 8px 0;font-size:15px;font-weight:700;">Starred Messages (${starred.length})</h3>
+          <input id="star-search-input" type="text" class="form-input" placeholder="Filter starred messages..." style="margin-bottom:10px;" />
+          <div id="starred-results" style="display:flex;flex-direction:column;gap:7px;max-height:260px;overflow-y:auto;margin-bottom:10px;">
+            ${starred.length ? starred.map((m) => {
+              const txt = m.type === "text" ? m.text : m.type === "vn" ? `Voice Note (${m.duration})` : `[${m.type}]`;
+              return `
+                <div style="padding:8px 10px;border-radius:12px;background:var(--bg-elevated);font-size:12px;">
+                  <div style="font-size:10px;color:var(--text-secondary);">★ ${escapeHtml(m.time || "")}</div>
+                  <div style="margin-top:2px;">${escapeHtml(txt)}</div>
+                </div>
+              `;
+            }).join("") : `<div style="font-size:12px;color:var(--text-muted);padding:12px 0;">No starred messages yet. Tap any bubble and select ☆ Star.</div>`}
+          </div>
+          <div style="text-align:right;">
+            <button type="button" id="modal-cancel-btn" class="btn-secondary">Close</button>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+        document.getElementById("star-search-input").addEventListener("input", (e) => {
+          const q = (e.target.value || "").toLowerCase().trim();
+          const list = starred.filter((m) => {
+            const t = (m.text || m.placeName || m.duration || m.type || "").toLowerCase();
+            return !q || t.includes(q);
+          });
+          document.getElementById("starred-results").innerHTML = list.length
+            ? list.map((m) => `
+                <div style="padding:8px 10px;border-radius:12px;background:var(--bg-elevated);font-size:12px;">
+                  <div style="font-size:10px;color:var(--text-secondary);">★ ${escapeHtml(m.time || "")}</div>
+                  <div style="margin-top:2px;">${escapeHtml(m.text || m.placeName || m.duration || `[${m.type}]`)}</div>
+                </div>
+              `).join("")
+            : `<div style="font-size:12px;color:var(--text-muted);">No matching starred message.</div>`;
+        });
+      }
+
+      /* ===================================================================
+         10. FAKE CALL SIMULATOR
+         =================================================================== */
+      function renderCallScreen() {
+        const chat = getActiveChat();
+        document.getElementById("call-peer-avatar").src = chat.pfp;
+        document.getElementById("call-peer-name").textContent = chat.name;
+        document.getElementById("call-mode-label").textContent = state.callActive ? "LINE Call Connected" : "Incoming LINE Call";
+        document.getElementById("btn-call-timer-edit").textContent = formatCallDuration(state.callSeconds);
+      }
+
+      function startCallTimerLoop() {
+        clearInterval(callIntervalId);
+        if (!state.callActive) return;
+        callIntervalId = setInterval(() => {
+          state.callSeconds += 1;
+          const btn = document.getElementById("btn-call-timer-edit");
+          if (btn) btn.textContent = formatCallDuration(state.callSeconds);
+          persistState();
+        }, 1000);
+      }
+
+      function openFakeCallScreen(autoAnswer) {
+        const chat = getActiveChat();
+        state.callActive = Boolean(autoAnswer);
+        if (!autoAnswer) state.callSeconds = 0;
+        renderCallScreen();
+        showScreen("call");
+        startCallTimerLoop();
+        if (chat) persistState();
+      }
+
+      /* ===================================================================
+         11. THEME PICKER, ROOM MENU & JSON BACKUP / RESET
+         =================================================================== */
+      function openThemeAndBackupModal() {
+        openModal(`
+          <h3 style="margin:0 0 10px 0;font-size:15.5px;font-weight:700;">Theme &amp; Backup</h3>
+          <label class="form-label">LINE Theme</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;">
+            <button type="button" data-set-theme="cony" class="${state.theme === "cony" ? "btn-primary" : "btn-secondary"}">Cony Pink</button>
+            <button type="button" data-set-theme="dark" class="${state.theme === "dark" ? "btn-primary" : "btn-secondary"}">Dark</button>
+            <button type="button" data-set-theme="classic" class="${state.theme === "classic" ? "btn-primary" : "btn-secondary"}">Classic</button>
+          </div>
+
+          <label class="form-label">Permanent JSON Backup</label>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <button type="button" id="btn-export-json" class="btn-secondary" style="flex:1;">Export .JSON</button>
+            <button type="button" id="btn-import-json" class="btn-secondary" style="flex:1;">Import .JSON</button>
+          </div>
+          <input id="import-json-file" type="file" accept="application/json,.json" style="display:none;" />
+
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
+            <button type="button" id="btn-reset-all" class="btn-secondary" style="color:#e11d48;">Reset Default</button>
+            <button type="button" id="modal-cancel-btn" class="btn-primary">Done</button>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+
+        document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.theme = btn.getAttribute("data-set-theme");
+            applyTheme();
+            renderChatsList();
+            renderMessages();
+            persistState();
+            openThemeAndBackupModal();
+          });
+        });
+
+        document.getElementById("btn-export-json").addEventListener("click", () => {
+          try {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "line-au-backup.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          } catch (_err) {
+            // Ignore export error
+          }
+        });
+
+        const fileInp = document.getElementById("import-json-file");
+        document.getElementById("btn-import-json").addEventListener("click", () => fileInp.click());
+        fileInp.addEventListener("change", () => {
+          if (!fileInp.files || !fileInp.files[0]) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const parsed = JSON.parse(String(r.result));
+              state = normalizeState(parsed);
+              applyTheme();
+              persistState();
+              renderChatsList();
+              renderRoomHeader();
+              renderMessages();
+              closeModal();
+            } catch (_err) {
+              // Ignore invalid JSON
+            }
+          };
+          r.readAsText(fileInp.files[0]);
+        });
+
+        document.getElementById("btn-reset-all").addEventListener("click", () => {
+          state = createDefaultState();
+          applyTheme();
+          persistState();
+          renderChatsList();
+          renderRoomHeader();
+          renderMessages();
+          closeModal();
+          showScreen("chats");
+        });
+      }
+
+      function openRoomOptionsModal() {
+        const chat = getActiveChat();
+        openModal(`
+          <h3 style="margin:0 0 10px 0;font-size:15.5px;font-weight:700;">Room Options</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <button type="button" id="rm-edit-profile" class="btn-secondary">${chat.isGroup ? "👥 Edit Group" : "✏️ Edit Profile"}</button>
+            <button type="button" id="rm-theme" class="btn-secondary">🎨 Theme &amp; Save</button>
+            <button type="button" id="rm-starred" class="btn-secondary">★ Starred</button>
+            <button type="button" id="rm-crop" class="btn-secondary">${state.croppedScreenshot ? "Exit Crop Mode" : "✂️ Crop Mode"}</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" id="rm-clear" class="btn-secondary" style="color:#e11d48;">Clear Chat</button>
+            <button type="button" id="modal-cancel-btn" class="btn-primary">Close</button>
+          </div>
+        `);
+
+        document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+        document.getElementById("rm-edit-profile").addEventListener("click", () => {
+          closeModal();
+          openEditProfileModal(chat.id);
+        });
+        document.getElementById("rm-theme").addEventListener("click", () => {
+          closeModal();
+          openThemeAndBackupModal();
+        });
+        document.getElementById("rm-starred").addEventListener("click", () => {
+          closeModal();
+          openStarredMessagesModal();
+        });
+        document.getElementById("rm-crop").addEventListener("click", () => {
+          state.croppedScreenshot = !state.croppedScreenshot;
+          applyTheme();
+          persistState();
+          closeModal();
+        });
+        document.getElementById("rm-clear").addEventListener("click", () => {
+          chat.messages = [];
+          chat.unreadMarkerMsgId = null;
+          chat.preview = "";
+          persistState();
+          renderMessages();
+          renderChatsList();
+          closeModal();
+        });
+      }
+
+      /* ===================================================================
+         12. COMPACT / HALF-HEIGHT IOS QWERTY KEYBOARD BUILDER
+         =================================================================== */
+      function buildCompactKeyboard() {
+        const container = document.getElementById("kb-rows-container");
+        if (!container) return;
+
+        const r1 = ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"];
+        const r2 = ["a", "s", "d", "f", "g", "h", "j", "k", "l"];
+        const r3 = ["z", "x", "c", "v", "b", "n", "m"];
+
+        const keyEl = (label, extraClass = "", action = "char") => {
+          const disp = !extraClass && state.shiftActive ? label.toUpperCase() : label;
+          return `<button type="button" class="kb-key ${extraClass}" data-kb-action="${action}" data-kb-val="${escapeHtml(label)}">${escapeHtml(disp)}</button>`;
+        };
+
+        container.innerHTML = `
+          <div class="kb-row">${r1.map((k) => keyEl(k)).join("")}</div>
+          <div class="kb-row">${r2.map((k) => keyEl(k)).join("")}</div>
+          <div class="kb-row">
+            ${keyEl("⇧", "func", "shift")}
+            ${r3.map((k) => keyEl(k)).join("")}
+            ${keyEl("⌫", "func", "backspace")}
+          </div>
+          <div class="kb-row">
+            ${keyEl("123", "func", "num")}
+            ${keyEl("space", "space", "space")}
+            ${keyEl("return", "return-key", "return")}
+          </div>
+        `;
+
+        const input = document.getElementById("chat-message-input");
+        container.querySelectorAll("[data-kb-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const act = btn.getAttribute("data-kb-action");
+            const val = btn.getAttribute("data-kb-val");
+            if (act === "char") {
+              input.value += state.shiftActive ? val.toUpperCase() : val;
+              if (state.shiftActive) {
+                state.shiftActive = false;
+                buildCompactKeyboard();
+              }
+              input.focus();
+            } else if (act === "space") {
+              input.value += " ";
+              input.focus();
+            } else if (act === "backspace") {
+              input.value = input.value.slice(0, -1);
+              input.focus();
+            } else if (act === "shift") {
+              state.shiftActive = !state.shiftActive;
+              buildCompactKeyboard();
+            } else if (act === "num") {
+              input.value += "1";
+              input.focus();
+            } else if (act === "return") {
+              handleSendText(false);
+            }
+          });
+        });
+      }
+
+      /* ===================================================================
+         13. EVENT BINDING & SAFE INITIALIZATION
+         =================================================================== */
+      function bindEvents() {
+        document.getElementById("modal-backdrop").addEventListener("click", (e) => {
+          if (e.target.id === "modal-backdrop") closeModal();
+        });
+
+        document.getElementById("btn-chats-theme-dropdown").addEventListener("click", openThemeAndBackupModal);
+        document.getElementById("btn-open-theme-picker").addEventListener("click", openThemeAndBackupModal);
+        document.getElementById("btn-new-chat-top").addEventListener("click", openCreateChatModal);
+        document.getElementById("btn-new-group-top").addEventListener("click", openCreateGroupModal);
+
+        document.querySelectorAll(".nav-tab").forEach((tabBtn) => {
+          tabBtn.addEventListener("click", () => {
+            state.activeTab = tabBtn.getAttribute("data-tab") || "chats";
+            document.querySelectorAll(".nav-tab").forEach((t) => {
+              t.classList.toggle("active", t === tabBtn);
+            });
+            renderChatsList();
+            persistState();
+          });
+        });
+
+        document.getElementById("btn-back-to-chats").addEventListener("click", () => {
+          state.keyboardOpen = false;
+          state.croppedScreenshot = false;
+          document.getElementById("ios-keyboard").classList.remove("active");
+          applyTheme();
+          showScreen("chats");
+          renderChatsList();
+        });
+
+        document.getElementById("btn-room-title").addEventListener("click", () => {
+          const chat = getActiveChat();
+          if (chat.isGroup && chat.members.length > 0) {
+            openGroupMemberPickerThenSend("");
+          } else {
+            openEditProfileModal(chat.id);
+          }
+        });
+
+        document.getElementById("btn-room-starred").addEventListener("click", openStarredMessagesModal);
+        document.getElementById("btn-room-call").addEventListener("click", () => openFakeCallScreen(false));
+        document.getElementById("btn-room-crop").addEventListener("click", () => {
+          state.croppedScreenshot = !state.croppedScreenshot;
+          applyTheme();
+          persistState();
+        });
+        document.getElementById("btn-room-menu").addEventListener("click", openRoomOptionsModal);
+
+        document.getElementById("btn-cancel-reply").addEventListener("click", () => {
+          state.replyingToMsgId = null;
+          persistState();
+          renderReplyBanner();
+        });
+
+        // Chevron ">" button: Tap = half-height iOS keyboard, Hold = toggle cropped screenshot mode
+        const chevronBtn = document.getElementById("btn-chevron-kb");
+        let chevronTimer = null;
+        let chevronHeld = false;
+
+        const onChevronDown = () => {
+          chevronHeld = false;
+          chevronTimer = setTimeout(() => {
+            chevronHeld = true;
+            state.croppedScreenshot = !state.croppedScreenshot;
+            applyTheme();
+            persistState();
+          }, 420);
+        };
+
+        const onChevronUp = () => {
+          clearTimeout(chevronTimer);
+          if (!chevronHeld) {
+            state.croppedScreenshot = false;
+            state.keyboardOpen = !state.keyboardOpen;
+            applyTheme();
+            document.getElementById("ios-keyboard").classList.toggle("active", state.keyboardOpen);
+            persistState();
+          }
+        };
+
+        chevronBtn.addEventListener("mousedown", onChevronDown);
+        chevronBtn.addEventListener("touchstart", onChevronDown, { passive: true });
+        chevronBtn.addEventListener("mouseup", onChevronUp);
+        chevronBtn.addEventListener("touchend", onChevronUp);
+        chevronBtn.addEventListener("mouseleave", () => clearTimeout(chevronTimer));
+
+        document.getElementById("btn-attach-more").addEventListener("click", openAttachMoreModal);
+        document.getElementById("btn-open-stickers").addEventListener("click", openStickerModal);
+        document.getElementById("btn-vn-composer").addEventListener("click", openVoiceNoteModal);
+
+        const photoInput = document.getElementById("photo-file-input");
+        document.getElementById("btn-send-photo").addEventListener("click", () => photoInput.click());
+        photoInput.addEventListener("change", async () => {
+          if (photoInput.files && photoInput.files[0]) {
+            try {
+              const imgData = await compressImageFile(photoInput.files[0], 300, 0.75);
+              appendMessage({ type: "photo", src: imgData }, false);
+            } catch (_err) {
+              // Ignore image error
+            }
+            photoInput.value = "";
+          }
+        });
+
+        const msgInput = document.getElementById("chat-message-input");
+        msgInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            handleSendText(false);
+          }
+        });
+
+        // Pure APK send button: Tap = right (me), Press & Hold (~420ms) = left (partner / group member)
+        const sendBtn = document.getElementById("btn-send-message");
+        let sendHoldTimer = null;
+        let sendWasHeld = false;
+
+        const onSendStart = () => {
+          sendWasHeld = false;
+          sendBtn.classList.add("holding");
+          sendHoldTimer = setTimeout(() => {
+            sendWasHeld = true;
+            const chat = getActiveChat();
+            const currentTxt = (msgInput.value || "").trim();
+            if (chat.isGroup) {
+              openGroupMemberPickerThenSend(currentTxt);
+            } else {
+              if (currentTxt) {
+                appendMessage({ type: "text", text: currentTxt }, true);
+                msgInput.value = "";
+              }
+            }
+          }, 420);
+        };
+
+        const onSendEnd = () => {
+          clearTimeout(sendHoldTimer);
+          sendBtn.classList.remove("holding");
+          if (!sendWasHeld) {
+            handleSendText(false);
+          }
+        };
+
+        sendBtn.addEventListener("mousedown", onSendStart);
+        sendBtn.addEventListener("touchstart", onSendStart, { passive: true });
+        sendBtn.addEventListener("mouseup", onSendEnd);
+        sendBtn.addEventListener("touchend", onSendEnd);
+        sendBtn.addEventListener("mouseleave", () => {
+          clearTimeout(sendHoldTimer);
+          sendBtn.classList.remove("holding");
+        });
+
+        // Fake Call controls
+        document.getElementById("btn-call-toggle-state").addEventListener("click", () => {
+          state.callActive = !state.callActive;
+          renderCallScreen();
+          startCallTimerLoop();
+          persistState();
+        });
+
+        document.getElementById("btn-call-accept").addEventListener("click", () => {
+          state.callActive = true;
+          renderCallScreen();
+          startCallTimerLoop();
+          persistState();
+        });
+
+        document.getElementById("btn-call-hangup").addEventListener("click", () => {
+          clearInterval(callIntervalId);
+          state.callActive = false;
+          persistState();
+          showScreen("room");
+          renderMessages();
+        });
+
+        document.getElementById("btn-call-timer-edit").addEventListener("click", () => {
+          const curMin = Math.floor(state.callSeconds / 60);
+          const curSec = state.callSeconds % 60;
+          openModal(`
+            <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">Set Call Duration</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+              <div>
+                <label class="form-label">Minutes</label>
+                <input id="call-set-min" type="number" min="0" max="999" value="${curMin}" class="form-input" />
+              </div>
+              <div>
+                <label class="form-label">Seconds</label>
+                <input id="call-set-sec" type="number" min="0" max="59" value="${curSec}" class="form-input" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+              <button type="button" id="btn-save-call-time" class="btn-primary">Apply</button>
+            </div>
+          `);
+          document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+          document.getElementById("btn-save-call-time").addEventListener("click", () => {
+            const m = Math.max(0, parseInt(document.getElementById("call-set-min").value, 10) || 0);
+            const s = Math.max(0, Math.min(59, parseInt(document.getElementById("call-set-sec").value, 10) || 0));
+            state.callSeconds = m * 60 + s;
+            renderCallScreen();
+            persistState();
+            closeModal();
+          });
+        });
+
+        document.getElementById("btn-call-log-bubble").addEventListener("click", () => {
+          const dur = formatCallDuration(state.callSeconds);
+          clearInterval(callIntervalId);
+          state.callActive = false;
+          appendMessage({ type: "text", text: `📞 Voice call (${dur})` }, false);
+          showScreen("room");
+        });
+
+        document.getElementById("btn-call-missed-bubble").addEventListener("click", () => {
+          clearInterval(callIntervalId);
+          state.callActive = false;
+          appendMessage({ type: "text", text: "Missed call" }, true);
+          showScreen("room");
+        });
+      }
+
+      async function initApp() {
+        try {
+          applyTheme();
+          buildCompactKeyboard();
+          bindEvents();
+
+          const idbData = await loadStateFromIndexedDb();
+          if (idbData) {
+            state = normalizeState(idbData);
+            applyTheme();
+            buildCompactKeyboard();
+          } else {
+            persistState();
+          }
+
+          renderChatsList();
+          renderRoomHeader();
+          renderMessages();
+          renderReplyBanner();
+          document.getElementById("ios-keyboard").classList.toggle("active", Boolean(state.keyboardOpen));
+
+          if (state.activeScreen === "call") {
+            renderCallScreen();
+            startCallTimerLoop();
+            showScreen("call");
+          } else if (state.activeScreen === "room") {
+            showScreen("room");
+          } else {
+            showScreen("chats");
+          }
+        } catch (_err) {
+          state = createDefaultState();
+          applyTheme();
+          buildCompactKeyboard();
+          renderChatsList();
+          showScreen("chats");
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
